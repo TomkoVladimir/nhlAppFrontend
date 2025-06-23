@@ -66,16 +66,16 @@ export const AddMatchPopUp = ({onClose}) => {
                 <select className="form-select mb-2" value={newMatch.htPlayerNickName}
                         onChange={e => setNewMatch({...newMatch, htPlayerNickName: e.target.value})}>
                     <option value="">Select Home Player</option>
-                    {players.map(player => (
-                        <option key={player.id} value={player.nickName}>{player.nickName}</option>
+                    {players.map((player, index) => (
+                        <option key={index} value={player.nickName}>{player.nickName}</option>
                     ))}
                 </select>
 
                 <select className="form-select mb-2" value={newMatch.atPlayerNickName}
                         onChange={e => setNewMatch({...newMatch, atPlayerNickName: e.target.value})}>
                     <option value="">Select Away Player</option>
-                    {players.map(player => (
-                        <option key={player.id} value={player.nickName}>{player.nickName}</option>
+                    {players.map((player, index) => (
+                        <option key={index} value={player.nickName}>{player.nickName}</option>
                     ))}
                 </select>
 
@@ -105,7 +105,7 @@ export const AddMatchPopUp = ({onClose}) => {
                 </div>
 
                 <div className="d-flex justify-content-between">
-                    <button className="btn btn-success" onClick={handleSubmit}>Submit</button>
+                    <button className="btn btn-primary" onClick={handleSubmit}>Submit</button>
                     <button className="btn btn-secondary" onClick={() => onClose(false)}>Cancel</button>
                 </div>
             </div>

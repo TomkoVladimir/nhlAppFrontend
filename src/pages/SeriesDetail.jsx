@@ -1,0 +1,110 @@
+import Sidebar from "../components/Sidebar.jsx";
+import {Navbar} from "../components/Navbar.jsx";
+import {useEffect, useState} from "react";
+import {useParams} from "react-router-dom";
+import {EditMatchPopUp} from "../components/EditMatchPopUp.jsx";
+
+export const SeriesDetail = () => {
+    const {id} = useParams(); // gets seriesId from the URL
+    const [series, setSeries] = useState(null);
+    const [matches, setMatches] = useState([]);
+    const [selectedMatch, setSelectedMatch] = useState(null);
+    const [reload, setReload] = useState(false);
+
+    // Fetch series details
+    useEffect(() => {
+        fetch(`http://localhost:8080/api/series/${id}`)
+            .then(res => res.json())
+            .then(data => {
+                setSeries(data);
+
+                // Then fetch all matches
+                if (data.matchIds?.length) {
+                    Promise.all(data.matchIds.map(matchId =>
+                        fetch(`http://localhost:8080/api/matches/${matchId}`).then(res => res.json())
+                    )).then(setMatches);
+                }
+            });
+    }, [id, reload]);
+
+    if (!series) return <div className="text-white">Loading...</div>;
+
+    return (
+        <Sidebar>
+            <Navbar>
+                <div className="series-bg p-4 text-white">
+                    <div className="container mt-4 text-white d-flex flex-column align-items-center">
+                        <div className="d-flex gap-5 align-items-center mb-4 justify-content-center">
+                            <i className="bi bi-arrow-left fs-1"></i>
+                            <h2 className="m-0">Series Details #{id}</h2>
+                        </div>
+                        <div className="mb-3">
+                            <strong>Created:</strong>{' '}
+                            {new Date(series.createdAt).toLocaleDateString('en-GB')}
+                        </div>
+
+                        <div className="d-flex gap-4 align-items-center mb-4">
+                            <div className="text-center">
+                                <h5>{series.playerOneNickName}</h5>
+                                <p>{series.teamOneName.name}</p>
+                                <img src={series.teamOneName.logo} alt="Team 1" width={60}/>
+                            </div>
+                            <strong>vs</strong>
+                            <div className="text-center">
+                                <h5>{series.playerTwoNickName}</h5>
+                                <p>{series.teamTwoName.name}</p>
+                                <img src={series.teamTwoName.logo} alt="Team 2" width={60}/>
+                            </div>
+                        </div>
+
+                        <h4 className="pb-3">Matches</h4>
+                        <div className=" rounded-4 overflow-hidden border border-light">
+                            <div style={{
+                                maxHeight: '75vh',
+                                overflowY: 'auto',
+                                backgroundColor: 'rgba(0, 0, 0, 0.80)',
+                                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.5)',
+                            }}>
+                                <table className="table custom-striped table-light text-center align-middle m-0">
+                                    <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Home</th>
+                                        <th>Away</th>
+                                        <th>Score</th>
+                                        <th></th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    {matches.map(match => (
+                                        <tr key={match.id}>
+                                            <td className="bg-transparent px-4 text-white">{match.matchDate}</td>
+                                            <td className="bg-transparent px-4 text-white">{match.homeTeam.name}</td>
+                                            <td className="bg-transparent px-4 text-white">{match.awayTeam.name}</td>
+                                            <td className="bg-transparent px-4 text-white">{match.htScore} : {match.atScore}</td>
+                                            <td className="bg-transparent px-4 text-white">
+                                                <i
+                                                    className="bi bi-pencil-square"
+                                                    role="button"
+                                                    onClick={() => setSelectedMatch(match)}
+                                                ></i>
+                                            </td>
+                                        </tr>
+                                    ))}
+                                    </tbody>
+                                </table>
+                                {selectedMatch && (
+                                    <EditMatchPopUp
+                                        match={selectedMatch}
+                                        onClose={() => setSelectedMatch(null)}
+                                        onSubmit={() => setReload(!reload)}
+                                    />
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </Navbar>
+        </Sidebar>
+    )
+}

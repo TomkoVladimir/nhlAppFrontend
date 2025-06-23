@@ -8,6 +8,7 @@ import Playoff from "./pages/Playoff.jsx";
 import Teams from "./pages/Teams.jsx";
 import AddPlayer from "./pages/AddPlayer.jsx";
 import {ErrorPage} from "./pages/ErrorPage.jsx";
+import {SeriesDetail} from "./pages/SeriesDetail.jsx";
 
 const router = createBrowserRouter([
     {
@@ -33,6 +34,10 @@ const router = createBrowserRouter([
                 path: '/series',
                 element:
                     <Series/>
+            },
+            {
+                path: '/series/:id',
+                element: <SeriesDetail />
             },
             {
                 path: '/playoff',

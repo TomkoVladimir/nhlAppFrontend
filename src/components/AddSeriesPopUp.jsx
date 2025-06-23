@@ -1,0 +1,84 @@
+import {useEffect, useState} from "react";
+import DatePicker from "react-datepicker";
+
+export const AddSeriesPopUp = ({onClose}) => {
+    const [players, setPlayers] = useState([]);
+    const [teams, setTeams] = useState([]);
+    const [newSeries, setNewSeries] = useState({
+        playerOneNickName: '',
+        playerTwoNickName: '',
+        teamOneName: '',
+        teamTwoName: '',
+    });
+
+    // Fetch players and teams for dropdowns
+    useEffect(() => {
+        fetch("http://localhost:8080/api/players")
+            .then(res => res.json())
+            .then(setPlayers);
+
+        fetch("http://localhost:8080/api/teams")
+            .then(res => res.json())
+            .then(setTeams);
+    }, []);
+
+    const handleSubmit = () => {
+        fetch("http://localhost:8080/api/series", {
+            method: "POST",
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newSeries)
+        })
+            .then(res => {
+                if (res.ok) {
+                    onClose(false);
+                } else {
+                    console.log(JSON.stringify(newSeries));
+                    alert("Failed to add match.");
+                }
+            });
+    };
+
+    return (
+        <>
+            <div className="popup bg-white p-4 rounded shadow position-absolute top-50 start-50 translate-middle"
+                 style={{zIndex: 999, width: '400px'}}>
+                <h4 className="mb-3 text-dark">New Series</h4>
+
+                <select className="form-select mb-2" value={newSeries.playerOneNickName}
+                        onChange={e => setNewSeries({...newSeries, playerOneNickName: e.target.value})}>
+                    <option value="">Select Home Player</option>
+                    {players.map(((player, index) => (
+                        <option key={index} value={player.nickName}>{player.nickName}</option>
+                    )))}
+                </select>
+
+                <select className="form-select mb-2" value={newSeries.playerTwoNickName}
+                        onChange={e => setNewSeries({...newSeries, playerTwoNickName: e.target.value})}>
+                    <option value="">Select Away Player</option>
+                    {players.map(((player, index) => (
+                        <option key={index} value={player.nickName}>{player.nickName}</option>
+                    )))}
+                </select>
+
+                <select className="form-select mb-2" value={newSeries.teamOneName} onChange={e => setNewSeries({...newSeries, teamOneName: e.target.value})}>
+                    <option value="">Select Home Team</option>
+                    {teams.map(team => (
+                        <option key={team.id} value={team.name}>{team.name}</option>
+                    ))}
+                </select>
+
+                <select className="form-select mb-2" value={newSeries.teamTwoName} onChange={e => setNewSeries({...newSeries, teamTwoName: e.target.value})}>
+                    <option value="">Select Away Team</option>
+                    {teams.map(team => (
+                        <option key={team.id} value={team.name}>{team.name}</option>
+                    ))}
+                </select>
+
+                <div className="d-flex justify-content-between">
+                    <button className="btn btn-primary" onClick={handleSubmit}>Submit</button>
+                    <button className="btn btn-secondary" onClick={() => onClose(false)}>Cancel</button>
+                </div>
+            </div>
+        </>
+    )
+}
