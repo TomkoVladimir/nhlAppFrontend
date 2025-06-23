@@ -1,9 +1,15 @@
 import React from 'react'
+import Sidebar from "../components/Sidebar.jsx";
+import {Navbar} from "../components/Navbar.jsx";
 
 const Series = () => {
-  return (
-    <div>Series</div>
-  )
+    return (
+        <Sidebar>
+            <Navbar>
+                <div>Series</div>
+            </Navbar>
+        </Sidebar>
+    )
 }
 
 export default Series

@@ -1,5 +1,4 @@
 import './App.css'
-import Sidebar from './components/Sidebar'
 import {createBrowserRouter, RouterProvider} from "react-router-dom"
 import Homepage from './pages/Homepage'
 import Overall from './pages/Overall'
@@ -7,7 +6,7 @@ import Stats from "./pages/Stats.jsx";
 import Series from "./pages/Series.jsx";
 import Playoff from "./pages/Playoff.jsx";
 import Teams from "./pages/Teams.jsx";
-import Players from "./pages/Players.jsx";
+import AddPlayer from "./pages/AddPlayer.jsx";
 import {ErrorPage} from "./pages/ErrorPage.jsx";
 
 const router = createBrowserRouter([
@@ -18,51 +17,37 @@ const router = createBrowserRouter([
             {
                 path: '/',
                 element:
-                    <Sidebar>
-                        <Homepage/>
-                    </Sidebar>
+                    <Homepage/>
             },
             {
                 path: '/overall',
                 element:
-                    <Sidebar>
-                        <Overall/>
-                    </Sidebar>
+                    <Overall/>
             },
             {
                 path: '/stats',
                 element:
-                    <Sidebar>
-                        <Stats/>
-                    </Sidebar>
+                    <Stats/>
             },
             {
                 path: '/series',
                 element:
-                    <Sidebar>
-                        <Series/>
-                    </Sidebar>
+                    <Series/>
             },
             {
                 path: '/playoff',
                 element:
-                    <Sidebar>
-                        <Playoff/>
-                    </Sidebar>
+                    <Playoff/>
             },
             {
                 path: '/teams',
                 element:
-                    <Sidebar>
-                        <Teams/>
-                    </Sidebar>
+                    <Teams/>
             },
             {
                 path: '/players',
                 element:
-                    <Sidebar>
-                        <Players/>
-                    </Sidebar>
+                    <AddPlayer/>
             }
         ]
     }]
