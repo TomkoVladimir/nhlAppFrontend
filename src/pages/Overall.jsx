@@ -6,14 +6,30 @@ import {Navbar} from "../components/Navbar.jsx";
 const Overall = () => {
     const [matches, setMatches] = useState([]);
     const [showPopup, setShowPopup] = useState(false);
-    const [visibleCount, setVisibleCount] = useState(20);
+    const [offset, setOffset] = useState(0);
+    const limit = 15;
 
     useEffect(() => {
-        fetch("http://localhost:8080/api/matches")
-            .then(response => response.json())
-            .then(data => setMatches(data))
-            .catch(error => console.error("Error fetching matches:", error));
+        fetchMatches(0); // on mount, load first batch
     }, []);
+
+    const fetchMatches = (offsetValue) => {
+        fetch(`http://localhost:8080/api/matches?limit=${limit}&offset=${offsetValue}`)
+            .then(res => res.json())
+            .then(data => {
+                if (offsetValue === 0) {
+                    setMatches(data); // initial load
+                } else {
+                    setMatches(prev => [...prev, ...data]); // append
+                }
+                setOffset(offsetValue);
+            })
+            .catch(err => console.error("Error fetching matches", err));
+    };
+
+    const handleLoadMore = () => {
+        fetchMatches(offset + limit);
+    };
 
     return (
         <Sidebar>
@@ -24,7 +40,6 @@ const Overall = () => {
                         <button className="btn btn-primary mb-4 justify-content-center" onClick={() => setShowPopup(true)}>
                             + Add Match
                         </button>
-
                         {showPopup && <AddMatchPopUp onClose={setShowPopup}></AddMatchPopUp>}
                         <div className=" rounded-4 overflow-hidden border border-light">
                             <div style={{
@@ -32,8 +47,7 @@ const Overall = () => {
                                 overflowY: 'auto',
                                 backgroundColor: 'rgba(0, 0, 0, 0.80)',
                                 boxShadow: '0 4px 12px rgba(0, 0, 0, 0.5)',
-                            }}
-                            >
+                            }}>
                                 <table className="table custom-striped table-light text-center align-middle m-0">
                                     <thead>
                                     <tr>
@@ -49,7 +63,7 @@ const Overall = () => {
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    {matches.slice(-visibleCount).reverse().map((match, index) => (
+                                    {matches.map((match, index) => (
                                         <tr key={index}>
                                             <td className="text-light bg-transparent px-4">{match.matchDate}</td>
                                             <td className="bg-transparent px-4"
@@ -92,14 +106,15 @@ const Overall = () => {
                                     ))}
                                     </tbody>
                                 </table>
-                                {visibleCount < matches.length && (
+                                {matches.length % limit === 0 && (
                                     <div className="d-flex justify-content-center">
                                         <button className=" btn btn-outline-light m-2 p-1 px-3 rounded-5"
-                                                onClick={() => setVisibleCount(visibleCount + 20)}>
+                                                onClick={handleLoadMore}>
                                             Load More
                                         </button>
                                     </div>
                                 )}
+
                             </div>
                         </div>
                     </div>

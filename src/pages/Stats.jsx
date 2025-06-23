@@ -6,7 +6,7 @@ const Stats = () => {
     return (
         <Sidebar>
             <Navbar>
-                <div>Stats</div>
+                <div className="stats-bg">Stats</div>
             </Navbar>
         </Sidebar>
     )
