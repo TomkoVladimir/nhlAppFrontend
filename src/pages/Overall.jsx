@@ -6,6 +6,7 @@ import {Navbar} from "../components/Navbar.jsx";
 const Overall = () => {
     const [matches, setMatches] = useState([]);
     const [showPopup, setShowPopup] = useState(false);
+    const [visibleCount, setVisibleCount] = useState(20);
 
     useEffect(() => {
         fetch("http://localhost:8080/api/matches")
@@ -17,7 +18,7 @@ const Overall = () => {
     return (
         <Sidebar>
             <Navbar>
-                <div className="overall-bg position-relative" style={{height: '100vh'}}>
+                <div className="overall-bg" style={{height: '100vh'}}>
                     <div className="d-flex flex-column align-items-center justify-content-center h-100">
                         <h2 className="text-white mb-4 text-center p-3">Match Results</h2>
                         <button className="btn btn-primary mb-4 justify-content-center" onClick={() => setShowPopup(true)}>
@@ -25,44 +26,80 @@ const Overall = () => {
                         </button>
 
                         {showPopup && <AddMatchPopUp onClose={setShowPopup}></AddMatchPopUp>}
-                        <div className="m-5 rounded-4 overflow-hidden border border-light">
-                            <div style={{maxHeight: '75vh', overflowY: 'auto'}}>
-                                <table className="table table-bordered table-dark text-center align-middle">
+                        <div className=" rounded-4 overflow-hidden border border-light">
+                            <div style={{
+                                maxHeight: '75vh',
+                                overflowY: 'auto',
+                                backgroundColor: 'rgba(0, 0, 0, 0.80)',
+                                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.5)',
+                            }}
+                            >
+                                <table className="table custom-striped table-light text-center align-middle m-0">
                                     <thead>
                                     <tr>
                                         <th>Date</th>
-                                        <th>Home Player</th>
-                                        <th>Away Player</th>
+                                        <th className="px-3">Home Player</th>
+                                        <th className="px-3">Away Player</th>
                                         <th>Home Team</th>
                                         <th>Away Team</th>
                                         <th>Score</th>
-                                        <th>OT</th>
+                                        <th className="px-3">OT</th>
                                         <th>HT Points</th>
                                         <th>AT Points</th>
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    {matches.slice().reverse().map((match, index) => (
+                                    {matches.slice(-visibleCount).reverse().map((match, index) => (
                                         <tr key={index}>
-                                            <td>{match.matchDate}</td>
-                                            <td style={{
-                                                color: match.htPoints > 1 ? 'palegreen' : match.htPoints == null ? 'white' : 'indianred',
-                                                fontWeight: match.htPoints > 1 ? 'bold' : '',
-                                            }}>{match.htPlayerNickName}</td>
-                                            <td style={{
-                                                color: match.atPoints > 1 ? 'palegreen' : match.atPoints == null ? 'white' : 'indianred',
-                                                fontWeight: match.atPoints > 1 ? 'bold' : '',
-                                            }}>{match.atPlayerNickName}</td>
-                                            <td>{match.homeTeam}</td>
-                                            <td>{match.awayTeam}</td>
-                                            <td>{match.htScore} : {match.atScore}</td>
-                                            <td>{match.overTime ? "Yes" : ""}</td>
-                                            <td>{match.htPoints}</td>
-                                            <td>{match.atPoints}</td>
+                                            <td className="text-light bg-transparent px-4">{match.matchDate}</td>
+                                            <td className="bg-transparent px-4"
+                                                style={{
+                                                    color: match.htPoints > 1 ? 'greenyellow' : match.htPoints == null ? 'white' : 'orangered',
+                                                    fontWeight: match.htPoints > 1 ? 'bold' : '',
+                                                }}>
+                                                {match.htPlayerNickName}
+                                            </td>
+                                            <td className="bg-transparent px-4"
+                                                style={{
+                                                    color: match.atPoints > 1 ? 'greenyellow' : match.atPoints == null ? 'white' : 'orangered',
+                                                    fontWeight: match.atPoints > 1 ? 'bold' : '',
+                                                }}>
+                                                {match.atPlayerNickName}
+                                            </td>
+                                            <td className="text-light bg-transparent px-4">
+                                                <div className="d-flex align-items-center justify-content-center gap-2">
+                                                    <img src={match.homeTeam.logo}
+                                                         alt={match.homeTeam.name}
+                                                         style={{width: '30px', height: '30px'}}
+                                                         loading="lazy"/>
+                                                    <span>{match.homeTeam.name}</span>
+                                                </div>
+                                            </td>
+                                            <td className="text-light bg-transparent px-4">
+                                                <div className="d-flex align-items-center justify-content-center gap-2">
+                                                    {match.awayTeam.name}
+                                                    <img src={match.awayTeam.logo}
+                                                         alt={match.awayTeam.name}
+                                                         style={{width: '30px', height: '30px'}}
+                                                         loading="lazy"/>
+                                                </div>
+                                            </td>
+                                            <td className="text-light bg-transparent">{match.htScore} : {match.atScore}</td>
+                                            <td className="text-light bg-transparent">{match.overTime ? <i className="bi bi-check"></i> : ""}</td>
+                                            <td className="text-light bg-transparent">{match.htPoints}</td>
+                                            <td className="text-light bg-transparent">{match.atPoints}</td>
                                         </tr>
                                     ))}
                                     </tbody>
                                 </table>
+                                {visibleCount < matches.length && (
+                                    <div className="d-flex justify-content-center">
+                                        <button className=" btn btn-outline-light m-2 p-1 px-3 rounded-5"
+                                                onClick={() => setVisibleCount(visibleCount + 20)}>
+                                            Load More
+                                        </button>
+                                    </div>
+                                )}
                             </div>
                         </div>
                     </div>

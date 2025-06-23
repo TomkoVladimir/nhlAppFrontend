@@ -44,7 +44,7 @@ const Homepage = () => {
                                     <tr key={index}>
                                         <td style={{padding: '8px'}}>{index + 1}</td>
                                         <td style={{padding: '8px'}}>{player.playerName}</td>
-                                        <td style={{padding: '8px', textAlign: 'right'}}>{player.efficiency.toFixed(2)}</td>
+                                        <td style={{padding: '8px', textAlign: 'right'}}>{player.efficiency.toFixed(3)}</td>
                                     </tr>
                                 ))}
                                 </tbody>

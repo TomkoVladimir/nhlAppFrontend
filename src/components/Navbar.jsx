@@ -14,7 +14,7 @@ export const Navbar = ({children}) => {
             <div className="navbar m-0 p-2 bg-dark">
                 <div className="navbar-top bg-dark d-flex justify-content-center align-items-center">
                     <div onClick={toggleMenu}>
-                        <i class="bi bi-list" style={{ fontSize: '3rem', color: 'white' }}></i>
+                        <i className="bi bi-list" style={{ fontSize: '3rem', color: 'white' }}></i>
                     </div>
                 </div>
                 {isMenuOpen && (

@@ -24,6 +24,10 @@
     height: auto
 }
 
+.custom-striped tbody tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.1); /* or any subtle color */
+}
+
 .playoff-bg {
     position: relative;
     height: 100vh;
