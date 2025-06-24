@@ -5,13 +5,16 @@ import timezone from 'dayjs/plugin/timezone';
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
-import {useEffect, useState} from "react";
+import React, {useEffect, useState} from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
+import ValidationPopup from "./ValidationPopUp.jsx";
 
 export const AddMatchPopUp = ({onClose, setReload}) => {
     const [players, setPlayers] = useState([]);
     const [teams, setTeams] = useState([]);
+    const [showValidationPopUp, setShowValidationPopup] = useState(false);
+    const [validationError, setValidationError] = useState("");
     const [error, setError] = useState(null);
     const [newMatch, setNewMatch] = useState({
         matchDate: dayjs().tz('Europe/Bratislava').format('YYYY-MM-DDTHH:mm:ss'),
@@ -36,7 +39,14 @@ export const AddMatchPopUp = ({onClose, setReload}) => {
             .then(setTeams);
     }, []);
 
-    const handleSubmit = () => {
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
+        if (newMatch.htPlayerNickName === newMatch.atPlayerNickName) {
+            setError("Home and Away players cannot be the same.");
+            return;
+        }
+
         if (!newMatch.htPlayerNickName) {
             setError("Please select a Home Player.");
             return;
@@ -57,20 +67,44 @@ export const AddMatchPopUp = ({onClose, setReload}) => {
             return;
         }
 
+        if (newMatch.htScore === newMatch.atScore ) {
+            setError("Match cannot end in a draw");
+            return;
+        }
 
+        if (newMatch.overTime){
+            if (newMatch.htScore - newMatch.atScore !== 1 && newMatch.htScore - newMatch.atScore !== -1) {
+                setError("In overtime the score difference must be 1.");
+                return;
+            }
+        }
+
+        setShowValidationPopup(true);
+    };
+
+    const handleCodeConfirm = (code) => {
         fetch("http://localhost:8080/api/matches", {
             method: "POST",
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(newMatch)
+            body: JSON.stringify({...newMatch, validationCode: code})
         })
-            .then(res => {
+            .then(async res => {
                 if (res.ok) {
                     setReload(prev => !prev);
+                    setShowValidationPopup(false);
                     onClose(false);
                 } else {
-                    return res.text().then(text => { throw new Error(text) });
+                    const errorData = await res.json();
+                    setValidationError(errorData.error || "Failed to add match.");
                 }
-            }).catch(err => setError(err.message));
+            })
+            .catch(err => {
+            console.error("Error:", err);
+        });
+    };
+
+    const handleCodeCancel = () => {
+        setShowValidationPopup(false);
     };
 
     return (
@@ -133,6 +167,9 @@ export const AddMatchPopUp = ({onClose, setReload}) => {
                     <button className="btn btn-primary rounded-5" onClick={handleSubmit}>Submit</button>
                     <button className="btn btn-secondary rounded-5" onClick={() => onClose(false)}>Cancel</button>
                 </div>
+                {showValidationPopUp && (
+                    <ValidationPopup onConfirm={handleCodeConfirm} onCancel={handleCodeCancel} error={validationError}/>
+                )}
             </div>
         </>
     )

@@ -1,15 +1,43 @@
 import React, {useState} from 'react'
 import Sidebar from "../components/Sidebar.jsx";
 import {Navbar} from "../components/Navbar.jsx";
+import ValidationPopup from "../components/ValidationPopUp.jsx";
 
 const AddPlayer = () => {
     const [confirmation, setConfirmation] = useState(false);
+    const [showValidationPopUp, setShowValidationPopup] = useState(false);
+    const [validationError, setValidationError] = useState("");
     const [error, setError] = useState(null);
     const [player, setPlayer] = useState({
         firstName: '',
         lastName: '',
         nickName: ''
     });
+
+    const handleCodeConfirm = (code) => {
+        fetch("http://localhost:8080/api/players", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({...player, validationCode: code})
+        })
+            .then(async res => {
+                if (res.ok) {
+                    setPlayer({firstName: '', lastName: '', nickName: ''});
+                    setShowValidationPopup(false);
+                    setConfirmation(true);
+                    setTimeout(() => setConfirmation(false), 3000);
+                } else {
+                    // Try to parse JSON error message from backend
+                    const errorData = await res.json();
+                    setValidationError(errorData.error || "Failed to add player.");
+                }
+            })
+            .catch(err => {
+                console.error("Error:", err);
+            });
+    };
 
     const handleChange = (e) => {
         const {id, value} = e.target;
@@ -19,28 +47,15 @@ const AddPlayer = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
 
-        if (player.nickName.length > 10) {
-            setError("Nickname cannot be longer than 10 characters.");
-            return; // Stop submission
+        if (player.nickName.length > 15) {
+            setError("Nickname cannot be longer than 15 characters.");
+            return;
         }
+        setShowValidationPopup(true); // Open validation code input
+    };
 
-        fetch("http://localhost:8080/api/players", {
-            method: "POST",
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify(player)
-        })
-            .then(async res => {
-                if (res.ok) {
-                    setPlayer({firstName: '', lastName: '', nickName: ''});
-                    setConfirmation(true);
-                    setTimeout(() => setConfirmation(false), 3000);
-                } else {
-                    // Try to parse JSON error message from backend
-                    const errorData = await res.json();
-                    setError(errorData.error || "Failed to add player.");
-                }
-            })
-            .catch(err => console.error("Error:", err));
+    const handleCodeCancel = () => {
+        setShowValidationPopup(false);
     };
 
     return (<>
@@ -88,13 +103,16 @@ const AddPlayer = () => {
                                 </div>
                                 {error && <p className="text-danger mt-3 text-center">{error}</p>}
                                 {confirmation ?
-                                    <p className="text-success ">Player added successfully!</p>
+                                    <p className="text-success text-center">Player added successfully!</p>
                                     :
                                     <div className="d-flex justify-content-center">
                                         <button type="submit" className="btn btn-primary rounded-5 ">Add Player</button>
                                     </div>
                                 }
                             </form>
+                            {showValidationPopUp && (
+                                <ValidationPopup onConfirm={handleCodeConfirm} onCancel={handleCodeCancel} error={validationError}/>
+                            )}
                         </div>
                     </div>
                 </Navbar>
