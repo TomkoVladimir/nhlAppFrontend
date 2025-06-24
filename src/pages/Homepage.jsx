@@ -50,7 +50,7 @@ const Homepage = () => {
                                 </tbody>
                             </table>
                         ) : (
-                            <p>Loading player stats...</p>
+                            <p className="text-center">Loading player stats... ⏳</p>
                         )}
                     </div>
                     <img className="logo"

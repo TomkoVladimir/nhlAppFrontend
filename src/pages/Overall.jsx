@@ -41,84 +41,89 @@ const Overall = () => {
                         <button className="btn btn-primary mb-4 justify-content-center rounded-5" onClick={() => setShowPopup(true)}>
                             + Add Match
                         </button>
-                        {showPopup && <AddMatchPopUp onClose={setShowPopup}  setReload={setReload}></AddMatchPopUp>}
-                        <div className=" rounded-4 overflow-hidden border border-light">
-                            <div style={{
-                                maxHeight: '75vh',
-                                overflowY: 'auto',
-                                backgroundColor: 'rgba(0, 0, 0, 0.80)',
-                                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.5)',
-                            }}>
-                                <div className="table-responsive table-width-responsive">
-                                    <table className="table custom-striped table-light text-center align-middle m-0">
-                                        <thead>
-                                        <tr>
-                                            <th>Date</th>
-                                            <th className="px-3">Home Player</th>
-                                            <th className="px-3">Away Player</th>
-                                            <th>Home Team</th>
-                                            <th>Away Team</th>
-                                            <th>Score</th>
-                                            <th className="px-3">OT</th>
-                                            <th>HT Points</th>
-                                            <th>AT Points</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        {matches.map((match, index) => (
-                                            <tr key={index}>
-                                                <td className="text-light bg-transparent px-4">{new Date(match.matchDate).toLocaleDateString('en-GB')}</td>
-                                                <td className="bg-transparent px-4"
-                                                    style={{
-                                                        color: match.htPoints > 1 ? 'greenyellow' : match.htPoints == null ? 'white' : 'orangered',
-                                                        fontWeight: match.htPoints > 1 ? 'bold' : '',
-                                                    }}>
-                                                    {match.htPlayerNickName}
-                                                </td>
-                                                <td className="bg-transparent px-4"
-                                                    style={{
-                                                        color: match.atPoints > 1 ? 'greenyellow' : match.atPoints == null ? 'white' : 'orangered',
-                                                        fontWeight: match.atPoints > 1 ? 'bold' : '',
-                                                    }}>
-                                                    {match.atPlayerNickName}
-                                                </td>
-                                                <td className="text-light bg-transparent px-4">
-                                                    <div className="d-flex align-items-center justify-content-center gap-2">
-                                                        <img src={match.homeTeam.logo}
-                                                             alt={match.homeTeam.name}
-                                                             style={{width: '30px', height: '30px'}}
-                                                             loading="lazy"/>
-                                                        <span>{match.homeTeam.name}</span>
-                                                    </div>
-                                                </td>
-                                                <td className="text-light bg-transparent px-4">
-                                                    <div className="d-flex align-items-center justify-content-center gap-2">
-                                                        {match.awayTeam.name}
-                                                        <img src={match.awayTeam.logo}
-                                                             alt={match.awayTeam.name}
-                                                             style={{width: '30px', height: '30px'}}
-                                                             loading="lazy"/>
-                                                    </div>
-                                                </td>
-                                                <td className="text-light bg-transparent">{match.htScore} : {match.atScore}</td>
-                                                <td className="text-light bg-transparent">{match.overTime ? <i className="bi bi-check"></i> : ""}</td>
-                                                <td className="text-light bg-transparent">{match.htPoints}</td>
-                                                <td className="text-light bg-transparent">{match.atPoints}</td>
+                        {showPopup && <AddMatchPopUp onClose={setShowPopup} setReload={setReload}></AddMatchPopUp>}
+                        {matches.length > 0 ? (
+                            <div className=" rounded-4 overflow-hidden border border-light">
+                                <div style={{
+                                    maxHeight: '75vh',
+                                    overflowY: 'auto',
+                                    backgroundColor: 'rgba(0, 0, 0, 0.80)',
+                                    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.5)',
+                                }}>
+                                    <div className="table-responsive table-width-responsive">
+                                        <table className="table custom-striped table-light text-center align-middle m-0">
+                                            <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th className="px-3">Home Player</th>
+                                                <th className="px-3">Away Player</th>
+                                                <th>Home Team</th>
+                                                <th>Away Team</th>
+                                                <th>Score</th>
+                                                <th className="px-3">OT</th>
+                                                <th>HT Points</th>
+                                                <th>AT Points</th>
                                             </tr>
-                                        ))}
-                                        </tbody>
-                                    </table>
-                                    {matches.length % limit === 0 && (
-                                        <div className="d-flex justify-content-center">
-                                            <button className=" btn btn-outline-light m-2 p-1 px-3 rounded-5"
-                                                    onClick={handleLoadMore}>
-                                                Load More
-                                            </button>
-                                        </div>
-                                    )}
+                                            </thead>
+                                            <tbody>
+                                            {matches.map((match, index) => (
+                                                <tr key={index}>
+                                                    <td className="text-light bg-transparent px-4">{new Date(match.matchDate).toLocaleDateString('en-GB')}</td>
+                                                    <td className="bg-transparent px-4"
+                                                        style={{
+                                                            color: match.htPoints > 1 ? 'greenyellow' : match.htPoints == null ? 'white' : 'orangered',
+                                                            fontWeight: match.htPoints > 1 ? 'bold' : '',
+                                                        }}>
+                                                        {match.htPlayerNickName}
+                                                    </td>
+                                                    <td className="bg-transparent px-4"
+                                                        style={{
+                                                            color: match.atPoints > 1 ? 'greenyellow' : match.atPoints == null ? 'white' : 'orangered',
+                                                            fontWeight: match.atPoints > 1 ? 'bold' : '',
+                                                        }}>
+                                                        {match.atPlayerNickName}
+                                                    </td>
+                                                    <td className="text-light bg-transparent px-4">
+                                                        <div className="d-flex align-items-center justify-content-center gap-2">
+                                                            <img src={match.homeTeam.logo}
+                                                                 alt={match.homeTeam.name}
+                                                                 style={{width: '30px', height: '30px'}}
+                                                                 loading="lazy"/>
+                                                            <span>{match.homeTeam.name}</span>
+                                                        </div>
+                                                    </td>
+                                                    <td className="text-light bg-transparent px-4">
+                                                        <div className="d-flex align-items-center justify-content-center gap-2">
+                                                            {match.awayTeam.name}
+                                                            <img src={match.awayTeam.logo}
+                                                                 alt={match.awayTeam.name}
+                                                                 style={{width: '30px', height: '30px'}}
+                                                                 loading="lazy"/>
+                                                        </div>
+                                                    </td>
+                                                    <td className="text-light bg-transparent">{match.htScore} : {match.atScore}</td>
+                                                    <td className="text-light bg-transparent">{match.overTime ?
+                                                        <i className="bi bi-check"></i> : ""}</td>
+                                                    <td className="text-light bg-transparent">{match.htPoints}</td>
+                                                    <td className="text-light bg-transparent">{match.atPoints}</td>
+                                                </tr>
+                                            ))}
+                                            </tbody>
+                                        </table>
+                                        {matches.length % limit === 0 && (
+                                            <div className="d-flex justify-content-center">
+                                                <button className=" btn btn-outline-light m-2 p-1 px-3 rounded-5"
+                                                        onClick={handleLoadMore}>
+                                                    Load More
+                                                </button>
+                                            </div>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        ) : (
+                            <h3 className="text-center text-white bg-dark p-3 rounded-5">Loading matches... ⏳</h3>
+                        )}
                     </div>
                 </div>
             </Navbar>

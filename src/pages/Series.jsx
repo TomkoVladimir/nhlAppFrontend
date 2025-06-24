@@ -44,58 +44,62 @@ const Series = () => {
                             + Add Series
                         </button>
                         {showPopup && <AddSeriesPopUp onClose={setShowPopup} setReload={setReload}></AddSeriesPopUp>}
-                        <div className="d-flex flex-column align-items-center"
-                            style={{
-                            Height: '100vh',
-                            overflowY: 'auto',
-                            padding: '20px',
-                            width: '100%',
-                        }}>
-                            {seriesList.map(series => (
-                                <div key={series.seriesId}
-                                     onClick={() => navigate(`/series/${series.seriesId}`)}
-                                     className="responsive-width-series mb-4 rounded-5 p-3 text-white"
-                                     style={{
-                                         cursor: 'pointer',
-                                         backgroundColor: series.completed ? 'rgba(30, 130, 76, 0.90)' : 'rgba(0, 0, 0, 0.90)',
-                                     }}
-                                >
-                                    <div className="d-flex flex-column align-items-center">
-                                        <h6 className="text-white">{new Intl.DateTimeFormat('en-GB').format(new Date(series.createdAt))}</h6>
-                                        <div className="d-flex flex-row justify-content-center gap-4">
-                                            <div className="d-flex flex-column justify-content-center align-items-center text-center">
-                                                <h5 className="text-white mb-4 mt-3">{series.playerOneNickName}</h5>
-                                                <p className="text-white text-center">{series.teamOneName.name}</p>
-                                                <img src={series.teamOneName.logo}
-                                                     alt={series.teamOneName.name}
-                                                     style={{width: '60px', height: '60px'}}
-                                                     loading="lazy"/>
+                        {seriesList.length > 0 ? (
+                            <div className="d-flex flex-column align-items-center"
+                                 style={{
+                                     Height: '100vh',
+                                     overflowY: 'auto',
+                                     padding: '20px',
+                                     width: '100%',
+                                 }}>
+                                {seriesList.map(series => (
+                                    <div key={series.seriesId}
+                                         onClick={() => navigate(`/series/${series.seriesId}`)}
+                                         className="responsive-width-series mb-4 rounded-5 p-3 text-white"
+                                         style={{
+                                             cursor: 'pointer',
+                                             backgroundColor: series.completed ? 'rgba(30, 130, 76, 0.90)' : 'rgba(0, 0, 0, 0.90)',
+                                         }}
+                                    >
+                                        <div className="d-flex flex-column align-items-center">
+                                            <h6 className="text-white">{new Intl.DateTimeFormat('en-GB').format(new Date(series.createdAt))}</h6>
+                                            <div className="d-flex flex-row justify-content-center gap-4">
+                                                <div className="d-flex flex-column justify-content-center align-items-center text-center">
+                                                    <h5 className="text-white mb-4 mt-3">{series.playerOneNickName}</h5>
+                                                    <p className="text-white text-center">{series.teamOneName.name}</p>
+                                                    <img src={series.teamOneName.logo}
+                                                         alt={series.teamOneName.name}
+                                                         style={{width: '60px', height: '60px'}}
+                                                         loading="lazy"/>
+                                                </div>
+                                                <div className="d-flex flex-column justify-content-center align-items-center mx-4">
+                                                    <h2>:</h2>
+                                                </div>
+                                                <div className="d-flex flex-column justify-content-center align-items-center text-center">
+                                                    <h5 className="text-white mb-4 mt-3">{series.playerTwoNickName}</h5>
+                                                    <p className="text-white">{series.teamTwoName.name}</p>
+                                                    <img src={series.teamTwoName.logo}
+                                                         alt={series.teamTwoName.name}
+                                                         style={{width: '60px', height: '60px'}}
+                                                         loading="lazy"/>
+                                                </div>
                                             </div>
-                                            <div className="d-flex flex-column justify-content-center align-items-center mx-4">
-                                                <h2>:</h2>
-                                            </div>
-                                            <div className="d-flex flex-column justify-content-center align-items-center text-center">
-                                                <h5 className="text-white mb-4 mt-3">{series.playerTwoNickName}</h5>
-                                                <p className="text-white">{series.teamTwoName.name}</p>
-                                                <img src={series.teamTwoName.logo}
-                                                     alt={series.teamTwoName.name}
-                                                     style={{width: '60px', height: '60px'}}
-                                                     loading="lazy"/>
-                                            </div>
+                                            <p className="text-white mt-3">{series.completed ? series.winner + " 🏆" : "In progress ⌛️"}</p>
                                         </div>
-                                        <p className="text-white mt-3">{series.completed ? series.winner + " 🏆" : "In progress ⌛️"}</p>
                                     </div>
-                                </div>
-                            ))}
-                            {seriesList.length % limit === 0 && (
-                                <div className="d-flex justify-content-center">
-                                    <button className=" btn btn-outline-light m-2 p-1 px-3 rounded-5"
-                                            onClick={handleLoadMore}>
-                                        Load More
-                                    </button>
-                                </div>
-                            )}
-                        </div>
+                                ))}
+                                {seriesList.length % limit === 0 && (
+                                    <div className="d-flex justify-content-center">
+                                        <button className=" btn btn-outline-light m-2 p-1 px-3 rounded-5"
+                                                onClick={handleLoadMore}>
+                                            Load More
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                        ) : (
+                            <h3 className="text-center text-white bg-dark p-3 rounded-5">Loading series... ⏳</h3>
+                        )}
                     </div>
                 </div>
             </Navbar>

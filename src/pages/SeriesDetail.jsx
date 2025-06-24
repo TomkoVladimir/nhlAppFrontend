@@ -67,63 +67,67 @@ export const SeriesDetail = () => {
                         </div>
                         {series.winner && <h2 className="text-white pb-3">🏆 {series.winner} 🏆</h2>}
                         <h4 className="pb-3">Matches</h4>
-                        <div className=" rounded-4 overflow-hidden border border-light">
-                            <div style={{
-                                maxHeight: '75vh',
-                                overflowY: 'auto',
-                                backgroundColor: 'rgba(0, 0, 0, 0.80)',
-                                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.5)',
-                            }}>
-                                <div className="table-responsive table-width-responsive">
-                                    <table className="table custom-striped table-light text-center align-middle m-0">
-                                        <thead>
-                                        <tr>
-                                            <th>Date</th>
-                                            <th>Home</th>
-                                            <th>Away</th>
-                                            <th>Score</th>
-                                            <th>OT</th>
-                                            <th></th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        {matches.map(match => (
-                                            <tr key={match.id}>
-                                                <td className="bg-transparent px-4 text-white">{new Date(match.matchDate).toLocaleDateString('en-GB')}</td>
-                                                <td className="bg-transparent px-4"
-                                                    style={{
-                                                        color: match.htScore > match.atScore ? 'greenyellow' : match.htScore == null ? 'white' : 'orangered',
-                                                    }}
-                                                >{match.homeTeam.name}</td>
-                                                <td className="bg-transparent px-4"
-                                                    style={{
-                                                        color: match.htScore < match.atScore ? 'greenyellow' : match.atScore == null ? 'white' : 'orangered',
-                                                    }}>
-                                                    {match.awayTeam.name}</td>
-                                                <td className="bg-transparent px-4 text-white">{match.htScore} : {match.atScore}</td>
-                                                <td className="bg-transparent px-4 text-white">{match.overTime ?
-                                                    <i className="bi bi-check"></i> : ""}</td>
-                                                <td className="bg-transparent px-4 text-white">
-                                                    <i
-                                                        className="bi bi-pencil-square"
-                                                        role="button"
-                                                        onClick={() => setSelectedMatch(match)}
-                                                    ></i>
-                                                </td>
+                        {matches.length > 0 ? (
+                            <div className=" rounded-4 overflow-hidden border border-light">
+                                <div style={{
+                                    maxHeight: '75vh',
+                                    overflowY: 'auto',
+                                    backgroundColor: 'rgba(0, 0, 0, 0.80)',
+                                    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.5)',
+                                }}>
+                                    <div className="table-responsive table-width-responsive">
+                                        <table className="table custom-striped table-light text-center align-middle m-0">
+                                            <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Home</th>
+                                                <th>Away</th>
+                                                <th>Score</th>
+                                                <th>OT</th>
+                                                <th></th>
                                             </tr>
-                                        ))}
-                                        </tbody>
-                                    </table>
-                                    {selectedMatch && (
-                                        <EditMatchPopUp
-                                            match={selectedMatch}
-                                            onClose={() => setSelectedMatch(null)}
-                                            onSubmit={() => setReload(!reload)}
-                                        />
-                                    )}
+                                            </thead>
+                                            <tbody>
+                                            {matches.map(match => (
+                                                <tr key={match.id}>
+                                                    <td className="bg-transparent px-4 text-white">{new Date(match.matchDate).toLocaleDateString('en-GB')}</td>
+                                                    <td className="bg-transparent px-4"
+                                                        style={{
+                                                            color: match.htScore > match.atScore ? 'greenyellow' : match.htScore == null ? 'white' : 'orangered',
+                                                        }}
+                                                    >{match.homeTeam.name}</td>
+                                                    <td className="bg-transparent px-4"
+                                                        style={{
+                                                            color: match.htScore < match.atScore ? 'greenyellow' : match.atScore == null ? 'white' : 'orangered',
+                                                        }}>
+                                                        {match.awayTeam.name}</td>
+                                                    <td className="bg-transparent px-4 text-white">{match.htScore} : {match.atScore}</td>
+                                                    <td className="bg-transparent px-4 text-white">{match.overTime ?
+                                                        <i className="bi bi-check"></i> : ""}</td>
+                                                    <td className="bg-transparent px-4 text-white">
+                                                        <i
+                                                            className="bi bi-pencil-square"
+                                                            role="button"
+                                                            onClick={() => setSelectedMatch(match)}
+                                                        ></i>
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                            </tbody>
+                                        </table>
+                                        {selectedMatch && (
+                                            <EditMatchPopUp
+                                                match={selectedMatch}
+                                                onClose={() => setSelectedMatch(null)}
+                                                onSubmit={() => setReload(!reload)}
+                                            />
+                                        )}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        ) : (
+                            <h3 className="text-center text-white bg-dark p-3 rounded-5">Loading matches... ⏳</h3>
+                        )}
                     </div>
                 </div>
             </Navbar>

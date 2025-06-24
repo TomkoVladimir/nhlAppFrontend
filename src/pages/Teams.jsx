@@ -51,37 +51,41 @@ const Teams = () => {
                             </div>
                         )}
                     </div>
-                    <div
-                        className="responsive-width table-container"
-                        style={{
-                            maxHeight: '700px',
-                            overflowY: 'auto',
-                            backgroundColor: 'rgba(255, 255, 255, 0.80)',
-                            borderRadius: '16px',
-                            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.5)'
-                        }}
-                    >
-                        <table className="table table-hover text-center align-middle mb-0" style={{backgroundColor: 'transparent'}}>
-                            <thead className="table-dark" style={{position: 'sticky', top: 0, zIndex: 1}}>
-                            <tr>
-                                <th>#</th>
-                                <th>Name</th>
-                                <th>Logo</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            {teams.map(team => (
-                                <tr key={team.id}>
-                                    <td className="fw-bold bg-transparent">{team.id}</td>
-                                    <td className="bg-transparent">{team.name}</td>
-                                    <td className="bg-transparent">
-                                        <img src={team.logo} alt={team.name} style={{width: '50px', borderRadius: '8px'}}/>
-                                    </td>
+                    {teams.length > 0 ? (
+                        <div
+                            className="responsive-width table-container"
+                            style={{
+                                maxHeight: '700px',
+                                overflowY: 'auto',
+                                backgroundColor: 'rgba(255, 255, 255, 0.80)',
+                                borderRadius: '16px',
+                                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.5)'
+                            }}
+                        >
+                            <table className="table table-hover text-center align-middle mb-0" style={{backgroundColor: 'transparent'}}>
+                                <thead className="table-dark" style={{position: 'sticky', top: 0, zIndex: 1}}>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Name</th>
+                                    <th>Logo</th>
                                 </tr>
-                            ))}
-                            </tbody>
-                        </table>
-                    </div>
+                                </thead>
+                                <tbody>
+                                {teams.map(team => (
+                                    <tr key={team.id}>
+                                        <td className="fw-bold bg-transparent">{team.id}</td>
+                                        <td className="bg-transparent">{team.name}</td>
+                                        <td className="bg-transparent">
+                                            <img src={team.logo} alt={team.name} style={{width: '50px', borderRadius: '8px'}}/>
+                                        </td>
+                                    </tr>
+                                ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    ) : (
+                        <h3 className="text-center text-white bg-dark p-3 rounded-5">Loading teams... ⏳</h3>
+                    )}
                 </div>
             </Navbar>
         </Sidebar>
