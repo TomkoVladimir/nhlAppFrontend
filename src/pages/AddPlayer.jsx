@@ -4,6 +4,7 @@ import {Navbar} from "../components/Navbar.jsx";
 
 const AddPlayer = () => {
     const [confirmation, setConfirmation] = useState(false);
+    const [error, setError] = useState(null);
     const [player, setPlayer] = useState({
         firstName: '',
         lastName: '',
@@ -17,18 +18,26 @@ const AddPlayer = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
+
+        if (player.nickName.length > 10) {
+            setError("Nickname cannot be longer than 10 characters.");
+            return; // Stop submission
+        }
+
         fetch("http://localhost:8080/api/players", {
             method: "POST",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify(player)
         })
-            .then(res => {
+            .then(async res => {
                 if (res.ok) {
                     setPlayer({firstName: '', lastName: '', nickName: ''});
                     setConfirmation(true);
                     setTimeout(() => setConfirmation(false), 3000);
                 } else {
-                    alert("Failed to add player.");
+                    // Try to parse JSON error message from backend
+                    const errorData = await res.json();
+                    setError(errorData.error || "Failed to add player.");
                 }
             })
             .catch(err => console.error("Error:", err));
@@ -42,35 +51,42 @@ const AddPlayer = () => {
                             <h2 className="text-center text-white p-4">Add New Player</h2>
                             <form className="bg-white p-4 rounded-5 shadow" onSubmit={handleSubmit}>
                                 <div className="mb-3">
-                                    <label htmlFor="playerName" className="form-label">First Name</label>
+                                    <label htmlFor="playerName" className="form-label">First Name*</label>
                                     <input
                                         type="text"
+                                        maxLength={20}
                                         className="form-control"
                                         id="firstName"
                                         value={player.firstName}
                                         onChange={handleChange}
-                                        required placeholder="Enter first name"/>
+                                        required
+                                        placeholder="Enter first name"/>
                                 </div>
                                 <div className="mb-3">
-                                    <label htmlFor="playerName" className="form-label">Last Name</label>
+                                    <label htmlFor="playerName" className="form-label">Last Name*</label>
                                     <input
                                         type="text"
+                                        maxLength={20}
                                         className="form-control"
                                         id="lastName"
                                         value={player.lastName}
                                         onChange={handleChange}
-                                        required placeholder="Enter last name"/>
+                                        required
+                                        placeholder="Enter last name"/>
                                 </div>
                                 <div className="mb-3">
-                                    <label htmlFor="playerNickName" className="form-label">Nickname</label>
+                                    <label htmlFor="playerNickName" className="form-label">Nickname*</label>
                                     <input
                                         type="text"
+                                        maxLength={12}
                                         className="form-control"
                                         id="nickName"
                                         value={player.nickName}
                                         onChange={handleChange}
-                                        required placeholder="Enter player nickname"/>
+                                        required
+                                        placeholder="Enter player nickname"/>
                                 </div>
+                                {error && <p className="text-danger mt-3 text-center">{error}</p>}
                                 {confirmation ?
                                     <p className="text-success ">Player added successfully!</p>
                                     :
