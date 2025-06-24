@@ -6,12 +6,13 @@ import {Navbar} from "../components/Navbar.jsx";
 const Overall = () => {
     const [matches, setMatches] = useState([]);
     const [showPopup, setShowPopup] = useState(false);
+    const [reload, setReload] = useState(false);
     const [offset, setOffset] = useState(0);
     const limit = 15;
 
     useEffect(() => {
         fetchMatches(0); // on mount, load first batch
-    }, []);
+    }, [reload]);
 
     const fetchMatches = (offsetValue) => {
         fetch(`http://localhost:8080/api/matches?limit=${limit}&offset=${offsetValue}`)
@@ -40,7 +41,7 @@ const Overall = () => {
                         <button className="btn btn-primary mb-4 justify-content-center rounded-5" onClick={() => setShowPopup(true)}>
                             + Add Match
                         </button>
-                        {showPopup && <AddMatchPopUp onClose={setShowPopup}></AddMatchPopUp>}
+                        {showPopup && <AddMatchPopUp onClose={setShowPopup}  setReload={setReload}></AddMatchPopUp>}
                         <div className=" rounded-4 overflow-hidden border border-light">
                             <div style={{
                                 maxHeight: '75vh',

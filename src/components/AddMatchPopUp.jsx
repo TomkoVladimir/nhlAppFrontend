@@ -1,14 +1,19 @@
+import dayjs from "dayjs";
+import utc from 'dayjs/plugin/utc';
+import timezone from 'dayjs/plugin/timezone';
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
+
 import {useEffect, useState} from "react";
 import DatePicker from "react-datepicker";
-
 import "react-datepicker/dist/react-datepicker.css";
 
-
-export const AddMatchPopUp = ({onClose}) => {
+export const AddMatchPopUp = ({onClose, setReload}) => {
     const [players, setPlayers] = useState([]);
     const [teams, setTeams] = useState([]);
     const [newMatch, setNewMatch] = useState({
-        matchDate: new Date().toISOString().slice(0, 19),
+        matchDate: dayjs().tz('Europe/Bratislava').format('YYYY-MM-DDTHH:mm:ss'),
         htPlayerNickName: '',
         atPlayerNickName: '',
         homeTeam: '',
@@ -39,6 +44,7 @@ export const AddMatchPopUp = ({onClose}) => {
         })
             .then(res => {
                 if (res.ok) {
+                    setReload(prev => !prev);
                     onClose(false);
                 } else {
                     alert("Failed to add match.");
@@ -51,12 +57,11 @@ export const AddMatchPopUp = ({onClose}) => {
             <div className="popup bg-white p-4 rounded-5 shadow position-absolute top-50 start-50 translate-middle"
                  style={{zIndex: 999, width: '400px'}}>
                 <h4 className="mb-3">New Match</h4>
-
                 <div className="mb-3">
                     <label className="form-label m-2">Match Date</label>
                     <DatePicker
                         selected={newMatch.matchDate}
-                        onChange={(date) => setNewMatch({ ...newMatch, matchDate: date.toISOString().slice(0, 19) })}
+                        onChange={(date) => setNewMatch({ ...newMatch, matchDate: dayjs(date).tz('Europe/Bratislava').format('YYYY-MM-DDTHH:mm:ss')})}
                         className="form-control"
                         dateFormat="dd/MM/yyyy"
                     />
