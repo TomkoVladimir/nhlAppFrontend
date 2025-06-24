@@ -41,13 +41,12 @@ const Stats = () => {
                 <div className="stats-bg">
                     <div className="d-flex flex-column align-items-center justify-content-center h-100">
                         <h2 className="text-white mb-4 text-center p-3">Statistics of Players</h2>
-                        <div className=" rounded-4 overflow-hidden border border-light">
+                        <div className=" rounded-4 overflow-hidden border border-light px-2 pt-2 bg-dark">
                             <div style={{
                                 maxHeight: '75vh',
                                 overflowY: 'auto',
                                 overflowX: 'auto',
                                 backgroundColor: 'rgba(0, 0, 0, 0.80)',
-                                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.5)',
                             }}>
                                 <div className="table-responsive table-width-responsive">
                                     <table className="table custom-striped table-dark text-center align-middle m-0">

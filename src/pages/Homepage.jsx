@@ -26,9 +26,9 @@ const Homepage = () => {
     return (
         <Sidebar>
             <Navbar>
-                <div className="homepage-bg" style={{height: '100vh'}}>
+                <div className="homepage-bg">
                     <div className="topPlayers p-5 rounded-5"
-                         style={{marginLeft: '200px', marginBottom: '25px', backgroundColor: 'rgba(0, 0, 0, 0.8)'}}>
+                         style={{marginLeft: '100px', marginBottom: '30px', backgroundColor: 'rgba(0, 0, 0, 0.8)'}}>
                         <h2 className="mb-4"> Top players</h2>
                         {allStats.length > 0 ? (
                             <table style={{width: '100%'}}>
@@ -40,7 +40,7 @@ const Homepage = () => {
                                 </tr>
                                 </thead>
                                 <tbody>
-                                {allStats.map((player, index) => (
+                                {allStats.slice(0, 5).map((player, index) => (
                                     <tr key={index}>
                                         <td style={{padding: '8px'}}>{index + 1}</td>
                                         <td style={{padding: '8px'}}>{player.playerName}</td>
@@ -58,6 +58,12 @@ const Homepage = () => {
                          src={logo}
                          alt="Logo"
                     ></img>
+                    <div className="email-paragraph text-center">
+                        <h4>If you have any questions or need help, please contact support.</h4>
+                        <a href="mailto:tomko.vladimir1@gmail.com" className="text-white">
+                            <i className="bi bi-envelope-at fs-1" style={{ cursor: 'pointer' }}></i>
+                        </a>
+                    </div>
                 </div>
             </Navbar>
         </Sidebar>

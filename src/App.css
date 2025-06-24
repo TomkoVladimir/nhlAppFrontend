@@ -30,6 +30,16 @@
     height: auto
 }
 
+.email-paragraph {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    color: white;
+    padding: 20px;
+    font-size: 1.2rem;
+    width: 300px;
+}
+
 .custom-striped tbody tr:nth-child(even) {
     background-color: rgba(255, 255, 255, 0.1); /* or any subtle color */
 }
@@ -260,12 +270,8 @@
         display: block;
     }
 
-    .topPlayers {
-        left: 50%;
-        bottom: 10px;
-        transform: translateX(-50%);
-        width: 90%; /* Optional: ensure it doesn't overflow */
-        margin-left: 0 !important;
+    .homepage-bg {
+        height: 1000px; /* Allow height to adjust based on content */
     }
 
     .logo {
@@ -277,6 +283,26 @@
         transform: translateX(-50%);
         margin-right: 0 !important;
     }
+
+    .topPlayers {
+        left: 50%;
+        bottom: 200px;
+        transform: translateX(-50%);
+        width: 90%; /* Optional: ensure it doesn't overflow */
+        margin-left: 0 !important;
+    }
+
+    .email-paragraph {
+        position: absolute; /* or fixed */
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 1rem;
+        text-align: center;
+        margin-top: 20px;
+        width: 90%;
+    }
+
 }
 
 

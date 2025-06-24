@@ -57,7 +57,7 @@ const Series = () => {
                                      className="responsive-width-series mb-4 rounded-5 p-3 text-white"
                                      style={{
                                          cursor: 'pointer',
-                                         backgroundColor: series.completed ? 'rgba(30, 130, 76, 0.90)' : 'rgba(0, 0, 0, 0.80)',
+                                         backgroundColor: series.completed ? 'rgba(30, 130, 76, 0.90)' : 'rgba(0, 0, 0, 0.90)',
                                      }}
                                 >
                                     <div className="d-flex flex-column align-items-center">
