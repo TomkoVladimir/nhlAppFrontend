@@ -4,6 +4,7 @@ import DatePicker from "react-datepicker";
 export const AddSeriesPopUp = ({onClose, setReload}) => {
     const [players, setPlayers] = useState([]);
     const [teams, setTeams] = useState([]);
+    const [error, setError] = useState(null);
     const [newSeries, setNewSeries] = useState({
         playerOneNickName: '',
         playerTwoNickName: '',
@@ -23,6 +24,26 @@ export const AddSeriesPopUp = ({onClose, setReload}) => {
     }, []);
 
     const handleSubmit = () => {
+        if (!newSeries.playerOneNickName) {
+            setError("Please select a Home Player.");
+            return;
+        }
+
+        if (!newSeries.playerTwoNickName) {
+            setError("Please select a Away Player.");
+            return;
+        }
+
+        if (!newSeries.teamOneName) {
+            setError("Please select a Home Team.");
+            return;
+        }
+
+        if (!newSeries.teamTwoName) {
+            setError("Please select a Away Team.");
+            return;
+        }
+
         fetch("http://localhost:8080/api/series", {
             method: "POST",
             headers: { 'Content-Type': 'application/json' },
@@ -33,17 +54,16 @@ export const AddSeriesPopUp = ({onClose, setReload}) => {
                     setReload(prev => !prev);
                     onClose(false);
                 } else {
-                    console.log(JSON.stringify(newSeries));
-                    alert("Failed to add match.");
+                    return res.text().then(text => { throw new Error(text) });
                 }
-            });
+            }).catch(err => setError(err.message));
     };
 
     return (
         <>
             <div className="popup bg-white p-4 rounded-5 shadow position-absolute top-50 start-50 translate-middle"
                  style={{zIndex: 999, width: '400px'}}>
-                <h4 className="mb-3 text-dark">New Series</h4>
+                <h4 className="mb-3 text-dark pb-3">New Series</h4>
 
                 <select className="form-select mb-2" value={newSeries.playerOneNickName}
                         onChange={e => setNewSeries({...newSeries, playerOneNickName: e.target.value})}>
@@ -61,21 +81,21 @@ export const AddSeriesPopUp = ({onClose, setReload}) => {
                     )))}
                 </select>
 
-                <select className="form-select mb-2" value={newSeries.teamOneName} onChange={e => setNewSeries({...newSeries, teamOneName: e.target.value})}>
+                <select required className="form-select mb-2" value={newSeries.teamOneName} onChange={e => setNewSeries({...newSeries, teamOneName: e.target.value})}>
                     <option value="">Select Home Team</option>
                     {teams.map(team => (
                         <option key={team.id} value={team.name}>{team.name}</option>
                     ))}
                 </select>
 
-                <select className="form-select mb-2" value={newSeries.teamTwoName} onChange={e => setNewSeries({...newSeries, teamTwoName: e.target.value})}>
+                <select required className="form-select mb-2" value={newSeries.teamTwoName} onChange={e => setNewSeries({...newSeries, teamTwoName: e.target.value})}>
                     <option value="">Select Away Team</option>
                     {teams.map(team => (
                         <option key={team.id} value={team.name}>{team.name}</option>
                     ))}
                 </select>
-
-                <div className="d-flex justify-content-between">
+                {error && <div className="rounded-5 alert alert-danger mt-3 text-center">{error}</div>}
+                <div className="d-flex justify-content-between pt-3">
                     <button className="btn btn-primary rounded-5" onClick={handleSubmit}>Submit</button>
                     <button className="btn btn-secondary rounded-5" onClick={() => onClose(false)}>Cancel</button>
                 </div>
