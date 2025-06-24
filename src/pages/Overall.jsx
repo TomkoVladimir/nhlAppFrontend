@@ -37,7 +37,7 @@ const Overall = () => {
                 <div className="overall-bg" style={{height: '100vh'}}>
                     <div className="d-flex flex-column align-items-center justify-content-center h-100">
                         <h2 className="text-white mb-4 text-center p-3">Match Results</h2>
-                        <button className="btn btn-primary mb-4 justify-content-center" onClick={() => setShowPopup(true)}>
+                        <button className="btn btn-primary mb-4 justify-content-center rounded-5" onClick={() => setShowPopup(true)}>
                             + Add Match
                         </button>
                         {showPopup && <AddMatchPopUp onClose={setShowPopup}></AddMatchPopUp>}
@@ -65,7 +65,7 @@ const Overall = () => {
                                     <tbody>
                                     {matches.map((match, index) => (
                                         <tr key={index}>
-                                            <td className="text-light bg-transparent px-4">{match.matchDate}</td>
+                                            <td className="text-light bg-transparent px-4">{new Date(match.matchDate).toLocaleDateString('en-GB')}</td>
                                             <td className="bg-transparent px-4"
                                                 style={{
                                                     color: match.htPoints > 1 ? 'greenyellow' : match.htPoints == null ? 'white' : 'orangered',

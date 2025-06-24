@@ -53,15 +53,15 @@ const Stats = () => {
                                     <tr>
                                         <th>Nickname</th>
                                         <th>Favorite Team</th>
-                                        <th>GP</th>
-                                        <th>W</th>
-                                        <th>L</th>
-                                        <th>OTW</th>
-                                        <th>OTL</th>
-                                        <th>PTS</th>
-                                        <th>GF</th>
-                                        <th>GA</th>
-                                        <th>DIFF</th>
+                                        <th title="Games Played">GP</th>
+                                        <th title="Wins">W</th>
+                                        <th title="Losses">L</th>
+                                        <th title="Overtime Wins">OTW</th>
+                                        <th title="Overtime Losses">OTL</th>
+                                        <th title="Points">PTS</th>
+                                        <th title="Goals For">GF</th>
+                                        <th title="Goals Against">GA</th>
+                                        <th title="Goal Difference">DIFF</th>
                                     </tr>
                                     </thead>
                                     <tbody>

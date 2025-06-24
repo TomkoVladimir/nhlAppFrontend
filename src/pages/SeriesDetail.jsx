@@ -1,7 +1,7 @@
 import Sidebar from "../components/Sidebar.jsx";
 import {Navbar} from "../components/Navbar.jsx";
-import {useEffect, useState} from "react";
-import {useParams} from "react-router-dom";
+import React, {useEffect, useState} from "react";
+import {useNavigate, useParams} from "react-router-dom";
 import {EditMatchPopUp} from "../components/EditMatchPopUp.jsx";
 
 export const SeriesDetail = () => {
@@ -10,6 +10,7 @@ export const SeriesDetail = () => {
     const [matches, setMatches] = useState([]);
     const [selectedMatch, setSelectedMatch] = useState(null);
     const [reload, setReload] = useState(false);
+    const navigate = useNavigate();
 
     // Fetch series details
     useEffect(() => {
@@ -22,7 +23,10 @@ export const SeriesDetail = () => {
                 if (data.matchIds?.length) {
                     Promise.all(data.matchIds.map(matchId =>
                         fetch(`http://localhost:8080/api/matches/${matchId}`).then(res => res.json())
-                    )).then(setMatches);
+                    )).then(matches => {
+                        const sorted = matches.sort((a, b) => a.id - b.id); // sort ascending
+                        setMatches(sorted);
+                    });
                 }
             });
     }, [id, reload]);
@@ -35,7 +39,12 @@ export const SeriesDetail = () => {
                 <div className="series-bg p-4 text-white">
                     <div className="container mt-4 text-white d-flex flex-column align-items-center">
                         <div className="d-flex gap-5 align-items-center mb-4 justify-content-center">
-                            <i className="bi bi-arrow-left fs-1"></i>
+                            <div onClick={() => navigate(`/series`)}
+                                 style={{
+                                     cursor: 'pointer',
+                                 }}>
+                                <i className="bi bi-arrow-left fs-1"></i>
+                            </div>
                             <h2 className="m-0">Series Details #{id}</h2>
                         </div>
                         <div className="mb-3">
@@ -56,7 +65,7 @@ export const SeriesDetail = () => {
                                 <img src={series.teamTwoName.logo} alt="Team 2" width={60}/>
                             </div>
                         </div>
-
+                        {series.winner && <h2 className="text-white pb-3">🏆 {series.winner} 🏆</h2>}
                         <h4 className="pb-3">Matches</h4>
                         <div className=" rounded-4 overflow-hidden border border-light">
                             <div style={{
@@ -72,18 +81,28 @@ export const SeriesDetail = () => {
                                         <th>Home</th>
                                         <th>Away</th>
                                         <th>Score</th>
+                                        <th>OT</th>
                                         <th></th>
                                     </tr>
                                     </thead>
                                     <tbody>
                                     {matches.map(match => (
                                         <tr key={match.id}>
-                                            <td className="bg-transparent px-4 text-white">{match.matchDate}</td>
-                                            <td className="bg-transparent px-4 text-white">{match.homeTeam.name}</td>
-                                            <td className="bg-transparent px-4 text-white">{match.awayTeam.name}</td>
+                                            <td className="bg-transparent px-4 text-white">{new Date(match.matchDate).toLocaleDateString('en-GB')}</td>
+                                            <td className="bg-transparent px-4"
+                                                style={{
+                                                        color: match.htScore > match.atScore ? 'greenyellow' : match.htScore == null ? 'white' : 'orangered',
+                                                }}
+                                            >{match.homeTeam.name}</td>
+                                            <td className="bg-transparent px-4"
+                                                style={{
+                                                    color: match.htScore < match.atScore ? 'greenyellow' : match.atScore == null ? 'white' : 'orangered',
+                                                }}>
+                                                {match.awayTeam.name}</td>
                                             <td className="bg-transparent px-4 text-white">{match.htScore} : {match.atScore}</td>
+                                            <td className="bg-transparent px-4 text-white">{match.overTime ? <i className="bi bi-check"></i> : ""}</td>
                                             <td className="bg-transparent px-4 text-white">
-                                                <i
+                                            <i
                                                     className="bi bi-pencil-square"
                                                     role="button"
                                                     onClick={() => setSelectedMatch(match)}

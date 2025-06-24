@@ -8,7 +8,7 @@ export const AddMatchPopUp = ({onClose}) => {
     const [players, setPlayers] = useState([]);
     const [teams, setTeams] = useState([]);
     const [newMatch, setNewMatch] = useState({
-        matchDate: new Date(),
+        matchDate: new Date().toISOString().slice(0, 19),
         htPlayerNickName: '',
         atPlayerNickName: '',
         homeTeam: '',
@@ -31,12 +31,11 @@ export const AddMatchPopUp = ({onClose}) => {
     }, []);
 
     const handleSubmit = () => {
-        const formattedDate = newMatch.matchDate.toLocaleDateString('en-GB'); // gives dd/mm/yyyy
 
         fetch("http://localhost:8080/api/matches", {
             method: "POST",
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ ...newMatch, matchDate: formattedDate })
+            body: JSON.stringify(newMatch)
         })
             .then(res => {
                 if (res.ok) {
@@ -49,7 +48,7 @@ export const AddMatchPopUp = ({onClose}) => {
 
     return (
         <>
-            <div className="popup bg-white p-4 rounded shadow position-absolute top-50 start-50 translate-middle"
+            <div className="popup bg-white p-4 rounded-5 shadow position-absolute top-50 start-50 translate-middle"
                  style={{zIndex: 999, width: '400px'}}>
                 <h4 className="mb-3">New Match</h4>
 
@@ -57,7 +56,7 @@ export const AddMatchPopUp = ({onClose}) => {
                     <label className="form-label m-2">Match Date</label>
                     <DatePicker
                         selected={newMatch.matchDate}
-                        onChange={(date) => setNewMatch({ ...newMatch, matchDate: date })}
+                        onChange={(date) => setNewMatch({ ...newMatch, matchDate: date.toISOString().slice(0, 19) })}
                         className="form-control"
                         dateFormat="dd/MM/yyyy"
                     />
@@ -93,10 +92,10 @@ export const AddMatchPopUp = ({onClose}) => {
                     ))}
                 </select>
 
-                <input type="number" className="form-control mb-2" placeholder="Home Score" value={newMatch.htScore}
-                       onChange={e => setNewMatch({...newMatch, htScore: +e.target.value})}/>
-                <input type="number" className="form-control mb-2" placeholder="Away Score" value={newMatch.atScore}
-                       onChange={e => setNewMatch({...newMatch, atScore: +e.target.value})}/>
+                <input type="number" className="form-control mb-2" placeholder="Home Score" value={newMatch.htScore} min="0"
+                       onChange={e => setNewMatch({...newMatch, htScore: Math.max(0, +e.target.value)})}/>
+                <input type="number" className="form-control mb-2" placeholder="Away Score" value={newMatch.atScore} min="0"
+                       onChange={e => setNewMatch({...newMatch, atScore: Math.max(0, +e.target.value)})}/>
 
                 <div className="form-check mb-3">
                     <input className="form-check-input" type="checkbox" checked={newMatch.overTime}
@@ -105,8 +104,8 @@ export const AddMatchPopUp = ({onClose}) => {
                 </div>
 
                 <div className="d-flex justify-content-between">
-                    <button className="btn btn-primary" onClick={handleSubmit}>Submit</button>
-                    <button className="btn btn-secondary" onClick={() => onClose(false)}>Cancel</button>
+                    <button className="btn btn-primary rounded-5" onClick={handleSubmit}>Submit</button>
+                    <button className="btn btn-secondary rounded-5" onClick={() => onClose(false)}>Cancel</button>
                 </div>
             </div>
         </>

@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import DatePicker from "react-datepicker";
 
-export const AddSeriesPopUp = ({onClose}) => {
+export const AddSeriesPopUp = ({onClose, setReload}) => {
     const [players, setPlayers] = useState([]);
     const [teams, setTeams] = useState([]);
     const [newSeries, setNewSeries] = useState({
@@ -30,6 +30,7 @@ export const AddSeriesPopUp = ({onClose}) => {
         })
             .then(res => {
                 if (res.ok) {
+                    setReload(prev => !prev);
                     onClose(false);
                 } else {
                     console.log(JSON.stringify(newSeries));
@@ -40,7 +41,7 @@ export const AddSeriesPopUp = ({onClose}) => {
 
     return (
         <>
-            <div className="popup bg-white p-4 rounded shadow position-absolute top-50 start-50 translate-middle"
+            <div className="popup bg-white p-4 rounded-5 shadow position-absolute top-50 start-50 translate-middle"
                  style={{zIndex: 999, width: '400px'}}>
                 <h4 className="mb-3 text-dark">New Series</h4>
 
@@ -75,8 +76,8 @@ export const AddSeriesPopUp = ({onClose}) => {
                 </select>
 
                 <div className="d-flex justify-content-between">
-                    <button className="btn btn-primary" onClick={handleSubmit}>Submit</button>
-                    <button className="btn btn-secondary" onClick={() => onClose(false)}>Cancel</button>
+                    <button className="btn btn-primary rounded-5" onClick={handleSubmit}>Submit</button>
+                    <button className="btn btn-secondary rounded-5" onClick={() => onClose(false)}>Cancel</button>
                 </div>
             </div>
         </>
