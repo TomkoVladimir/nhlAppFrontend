@@ -45,57 +45,73 @@ const Stats = () => {
                             <div style={{
                                 maxHeight: '75vh',
                                 overflowY: 'auto',
+                                overflowX: 'auto',
                                 backgroundColor: 'rgba(0, 0, 0, 0.80)',
                                 boxShadow: '0 4px 12px rgba(0, 0, 0, 0.5)',
                             }}>
-                                <table className="table custom-striped table-dark text-center align-middle m-0">
-                                    <thead>
-                                    <tr>
-                                        <th>Nickname</th>
-                                        <th>Favorite Team</th>
-                                        <th title="Games Played">GP</th>
-                                        <th title="Wins">W</th>
-                                        <th title="Losses">L</th>
-                                        <th title="Overtime Wins">OTW</th>
-                                        <th title="Overtime Losses">OTL</th>
-                                        <th title="Points">PTS</th>
-                                        <th title="Goals For">GF</th>
-                                        <th title="Goals Against">GA</th>
-                                        <th title="Goal Difference">DIFF</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    {mergedData.map((player, index) => (
-                                        <tr key={index}>
-                                            <td>{player.player}</td>
-                                            <td>
-                                                {player.favTeam ? (
-                                                    <div className="d-flex align-items-center justify-content-center gap-2">
-                                                        <img
-                                                            src={player.favTeam.logo}
-                                                            alt={player.favTeam.name}
-                                                            style={{width: '30px', height: '30px'}}
-                                                            loading="lazy"
-                                                        />
-                                                        <span>{player.favTeam.name}</span>
-                                                    </div>
-                                                ) : (
-                                                    'N/A'
-                                                )}
-                                            </td>
-                                            <td>{player.matchesPlayed}</td>
-                                            <td>{player.wins}</td>
-                                            <td>{player.losses}</td>
-                                            <td>{player.extraTimeWins}</td>
-                                            <td>{player.extraTimeLosses}</td>
-                                            <td>{player.points}</td>
-                                            <td>{player.scoredGoals}</td>
-                                            <td>{player.concededGoals}</td>
-                                            <td>{player.scoredGoals - player.concededGoals}</td>
+                                <div className="table-responsive table-width-responsive">
+                                    <table className="table custom-striped table-dark text-center align-middle m-0">
+                                        <thead>
+                                        <tr>
+                                            <th>Nickname</th>
+                                            <th>Favorite Team</th>
+                                            <th title="Games Played">GP</th>
+                                            <th title="Wins">W</th>
+                                            <th title="Losses">L</th>
+                                            <th title="Overtime Wins">OTW</th>
+                                            <th title="Overtime Losses">OTL</th>
+                                            <th title="Points">PTS</th>
+                                            <th title="Goals For">GF</th>
+                                            <th title="Goals Against">GA</th>
+                                            <th title="Goal Difference">DIFF</th>
+                                            <th title="Points per Game">PPG</th>
+                                            <th title="Goals For per Game">GFPG</th>
+                                            <th title="Goals Against per Game">GAPG</th>
+                                            <th title="Win percentage">W%</th>
+                                            <th title="Loss percentage">L%</th>
+
                                         </tr>
-                                    ))}
-                                    </tbody>
-                                </table>
+                                        </thead>
+                                        <tbody>
+                                        {[...mergedData]
+                                            .sort((a, b) => (b.points / b.matchesPlayed) - (a.points / a.matchesPlayed))
+                                            .map((player, index) => (
+                                                <tr key={index}>
+                                                    <td>{player.player}</td>
+                                                    <td>
+                                                        {player.favTeam ? (
+                                                            <div className="d-flex align-items-center justify-content-center gap-2">
+                                                                <img
+                                                                    src={player.favTeam.logo}
+                                                                    alt={player.favTeam.name}
+                                                                    style={{width: '30px', height: '30px'}}
+                                                                    loading="lazy"
+                                                                />
+                                                                <span>{player.favTeam.name}</span>
+                                                            </div>
+                                                        ) : (
+                                                            'N/A'
+                                                        )}
+                                                    </td>
+                                                    <td>{player.matchesPlayed}</td>
+                                                    <td>{player.wins}</td>
+                                                    <td>{player.losses}</td>
+                                                    <td>{player.extraTimeWins}</td>
+                                                    <td>{player.extraTimeLosses}</td>
+                                                    <td>{player.points}</td>
+                                                    <td>{player.scoredGoals}</td>
+                                                    <td>{player.concededGoals}</td>
+                                                    <td>{player.scoredGoals - player.concededGoals}</td>
+                                                    <td className="bg-light text-dark">{(player.points / player.matchesPlayed).toFixed(2)}</td>
+                                                    <td>{(player.scoredGoals / player.matchesPlayed).toFixed(2)}</td>
+                                                    <td>{(player.concededGoals / player.matchesPlayed).toFixed(2)}</td>
+                                                    <td>{((player.wins + player.extraTimeWins) / player.matchesPlayed).toFixed(2)}</td>
+                                                    <td>{((player.losses + player.extraTimeLosses) / player.matchesPlayed).toFixed(2)}</td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     </div>
