@@ -43,7 +43,7 @@ export const AddMatchPopUp = ({onClose, setReload}) => {
         e.preventDefault();
 
         if (newMatch.htPlayerNickName === newMatch.atPlayerNickName) {
-            setError("Home and Away players cannot be the same.");
+            setError("Home and Away players can not be the same.");
             return;
         }
 

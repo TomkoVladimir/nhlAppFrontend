@@ -1,9 +1,12 @@
-import {useEffect, useState} from "react";
+import React, {useEffect, useState} from "react";
 import DatePicker from "react-datepicker";
+import ValidationPopup from "./ValidationPopUp.jsx";
 
 export const AddSeriesPopUp = ({onClose, setReload}) => {
     const [players, setPlayers] = useState([]);
     const [teams, setTeams] = useState([]);
+    const [showValidationPopUp, setShowValidationPopup] = useState(false);
+    const [validationError, setValidationError] = useState("");
     const [error, setError] = useState(null);
     const [newSeries, setNewSeries] = useState({
         playerOneNickName: '',
@@ -23,7 +26,14 @@ export const AddSeriesPopUp = ({onClose, setReload}) => {
             .then(setTeams);
     }, []);
 
-    const handleSubmit = () => {
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
+        if (newSeries.playerOneNickName === newSeries.playerTwoNickName) {
+            setError("Players One and Two can not be the same.");
+            return;
+        }
+
         if (!newSeries.playerOneNickName) {
             setError("Please select a Home Player.");
             return;
@@ -44,19 +54,31 @@ export const AddSeriesPopUp = ({onClose, setReload}) => {
             return;
         }
 
+        setShowValidationPopup(true);
+    };
+
+    const handleCodeConfirm = (code) => {
         fetch("http://localhost:8080/api/series", {
             method: "POST",
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(newSeries)
+            body: JSON.stringify({...newSeries, validationCode: code})
         })
-            .then(res => {
+            .then(async res => {
                 if (res.ok) {
                     setReload(prev => !prev);
+                    setShowValidationPopup(false);
                     onClose(false);
                 } else {
-                    return res.text().then(text => { throw new Error(text) });
+                    const errorData = await res.json();
+                    setValidationError(errorData.error || "Failed to add series.");
                 }
-            }).catch(err => setError(err.message));
+            }).catch(err => {
+            console.error("Error:", err);
+        });
+    };
+
+    const handleCodeCancel = () => {
+        setShowValidationPopup(false);
     };
 
     return (
@@ -99,6 +121,9 @@ export const AddSeriesPopUp = ({onClose, setReload}) => {
                     <button className="btn btn-primary rounded-5" onClick={handleSubmit}>Submit</button>
                     <button className="btn btn-secondary rounded-5" onClick={() => onClose(false)}>Cancel</button>
                 </div>
+                {showValidationPopUp && (
+                    <ValidationPopup onConfirm={handleCodeConfirm} onCancel={handleCodeCancel} error={validationError}/>
+                )}
             </div>
         </>
     )
