@@ -12,6 +12,7 @@ import "react-datepicker/dist/react-datepicker.css";
 export const AddMatchPopUp = ({onClose, setReload}) => {
     const [players, setPlayers] = useState([]);
     const [teams, setTeams] = useState([]);
+    const [error, setError] = useState(null);
     const [newMatch, setNewMatch] = useState({
         matchDate: dayjs().tz('Europe/Bratislava').format('YYYY-MM-DDTHH:mm:ss'),
         htPlayerNickName: '',
@@ -36,6 +37,26 @@ export const AddMatchPopUp = ({onClose, setReload}) => {
     }, []);
 
     const handleSubmit = () => {
+        if (!newMatch.htPlayerNickName) {
+            setError("Please select a Home Player.");
+            return;
+        }
+
+        if (!newMatch.atPlayerNickName) {
+            setError("Please select a Away Player.");
+            return;
+        }
+
+        if (!newMatch.homeTeam) {
+            setError("Please select a Home Team.");
+            return;
+        }
+
+        if (!newMatch.awayTeam) {
+            setError("Please select a Away Team.");
+            return;
+        }
+
 
         fetch("http://localhost:8080/api/matches", {
             method: "POST",
@@ -47,9 +68,9 @@ export const AddMatchPopUp = ({onClose, setReload}) => {
                     setReload(prev => !prev);
                     onClose(false);
                 } else {
-                    alert("Failed to add match.");
+                    return res.text().then(text => { throw new Error(text) });
                 }
-            });
+            }).catch(err => setError(err.message));
     };
 
     return (
@@ -107,7 +128,7 @@ export const AddMatchPopUp = ({onClose, setReload}) => {
                            onChange={e => setNewMatch({...newMatch, overTime: e.target.checked})}/>
                     <label className="form-check-label">Overtime</label>
                 </div>
-
+                {error && <div className="rounded-5 alert alert-danger mt-3 text-center">{error}</div>}
                 <div className="d-flex justify-content-between">
                     <button className="btn btn-primary rounded-5" onClick={handleSubmit}>Submit</button>
                     <button className="btn btn-secondary rounded-5" onClick={() => onClose(false)}>Cancel</button>
