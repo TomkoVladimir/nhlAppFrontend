@@ -38,11 +38,11 @@ const Stats = () => {
     return (
         <Sidebar>
             <Navbar>
-                <div className="stats-bg">
+                <div className="stats-bg" >
                     <div className="d-flex flex-column align-items-center justify-content-center h-100">
-                        <h2 className="text-white mb-4 text-center p-3">Statistics of Players</h2>
+                        <h2 className="text-dark mb-4 text-center p-3">Statistics of Players</h2>
                         {stats.length > 0 ? (
-                            <div className=" rounded-4 overflow-hidden border border-light px-2 pt-2 bg-dark">
+                            <div className=" rounded-4 overflow-hidden border border-light">
                                 <div style={{
                                     maxHeight: '75vh',
                                     overflowY: 'auto',
@@ -77,8 +77,8 @@ const Stats = () => {
                                                 .sort((a, b) => (b.points / b.matchesPlayed) - (a.points / a.matchesPlayed))
                                                 .map((player, index) => (
                                                     <tr key={index}>
-                                                        <td>{player.player}</td>
-                                                        <td>
+                                                        <td className="text-light bg-transparent">{player.player}</td>
+                                                        <td className="text-light bg-transparent">
                                                             {player.favTeam ? (
                                                                 <div className="d-flex align-items-center justify-content-center gap-2">
                                                                     <img
@@ -93,20 +93,20 @@ const Stats = () => {
                                                                 'N/A'
                                                             )}
                                                         </td>
-                                                        <td>{player.matchesPlayed}</td>
-                                                        <td>{player.wins}</td>
-                                                        <td>{player.losses}</td>
-                                                        <td>{player.extraTimeWins}</td>
-                                                        <td>{player.extraTimeLosses}</td>
-                                                        <td>{player.points}</td>
-                                                        <td>{player.scoredGoals}</td>
-                                                        <td>{player.concededGoals}</td>
-                                                        <td>{player.scoredGoals - player.concededGoals}</td>
+                                                        <td className="text-light bg-transparent">{player.matchesPlayed}</td>
+                                                        <td className="text-light bg-transparent">{player.wins}</td>
+                                                        <td className="text-light bg-transparent">{player.losses}</td>
+                                                        <td className="text-light bg-transparent">{player.extraTimeWins}</td>
+                                                        <td className="text-light bg-transparent">{player.extraTimeLosses}</td>
+                                                        <td className="text-light bg-transparent">{player.points}</td>
+                                                        <td className="text-light bg-transparent">{player.scoredGoals}</td>
+                                                        <td className="text-light bg-transparent">{player.concededGoals}</td>
+                                                        <td className="text-light bg-transparent">{player.scoredGoals - player.concededGoals}</td>
                                                         <td className="bg-light text-dark">{(player.points / player.matchesPlayed).toFixed(2)}</td>
-                                                        <td>{(player.scoredGoals / player.matchesPlayed).toFixed(2)}</td>
-                                                        <td>{(player.concededGoals / player.matchesPlayed).toFixed(2)}</td>
-                                                        <td>{((player.wins + player.extraTimeWins) / player.matchesPlayed).toFixed(2)}</td>
-                                                        <td>{((player.losses + player.extraTimeLosses) / player.matchesPlayed).toFixed(2)}</td>
+                                                        <td className="text-light bg-transparent">{(player.scoredGoals / player.matchesPlayed).toFixed(2)}</td>
+                                                        <td className="text-light bg-transparent">{(player.concededGoals / player.matchesPlayed).toFixed(2)}</td>
+                                                        <td className="text-light bg-transparent">{((player.wins + player.extraTimeWins) / player.matchesPlayed).toFixed(2)}</td>
+                                                        <td className="text-light bg-transparent">{((player.losses + player.extraTimeLosses) / player.matchesPlayed).toFixed(2)}</td>
                                                     </tr>
                                                 ))}
                                             </tbody>
