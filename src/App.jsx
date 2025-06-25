@@ -1,7 +1,7 @@
 import './App.css'
 import {createBrowserRouter, RouterProvider} from "react-router-dom"
 import Homepage from './pages/Homepage'
-import Overall from './pages/Overall'
+import Matches from './pages/Matches.jsx'
 import Stats from "./pages/Stats.jsx";
 import Series from "./pages/Series.jsx";
 import Playoff from "./pages/Playoff.jsx";
@@ -23,7 +23,7 @@ const router = createBrowserRouter([
             {
                 path: '/overall',
                 element:
-                    <Overall/>
+                    <Matches/>
             },
             {
                 path: '/stats',

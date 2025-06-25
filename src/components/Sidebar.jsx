@@ -16,7 +16,7 @@ const Sidebar = ({children}) => {
                             </li>
                             <li>
                                 <NavLink to="/overall" title="All matches" data-bs-toggle="tooltip" data-bs-placement="right"
-                                         data-bs-original-title="Overall"
+                                         data-bs-original-title="Matches"
                                          className={({isActive}) =>
                                              isActive ? "nav-link text-primary" : "nav-link text-light"
                                          }>

@@ -2,10 +2,13 @@ import React, {useEffect, useState} from 'react'
 import {AddMatchPopUp} from "../components/AddMatchPopUp.jsx";
 import Sidebar from "../components/Sidebar.jsx";
 import {Navbar} from "../components/Navbar.jsx";
+import {DeleteMatchPopUp} from "../components/DeleteMatchPopUp.jsx";
 
-const Overall = () => {
+const Matches = () => {
     const [matches, setMatches] = useState([]);
+    const [matchToDelete, setMatchToDelete] = useState(null);
     const [showPopup, setShowPopup] = useState(false);
+    const [showDeletePopup, setShowDeletePopup] = useState(false);
     const [reload, setReload] = useState(false);
     const [offset, setOffset] = useState(0);
     const limit = 15;
@@ -63,6 +66,7 @@ const Overall = () => {
                                                 <th className="px-3">OT</th>
                                                 <th>HT Points</th>
                                                 <th>AT Points</th>
+                                                <th>Action</th>
                                             </tr>
                                             </thead>
                                             <tbody>
@@ -101,11 +105,23 @@ const Overall = () => {
                                                                  loading="lazy"/>
                                                         </div>
                                                     </td>
-                                                    <td className="text-light bg-transparent">{match.htScore} : {match.atScore}</td>
+                                                    <td className="text-light bg-transparent w-score">{match.htScore} : {match.atScore}</td>
                                                     <td className="text-light bg-transparent">{match.overTime ?
                                                         <i className="bi bi-check"></i> : ""}</td>
                                                     <td className="text-light bg-transparent">{match.htPoints}</td>
                                                     <td className="text-light bg-transparent">{match.atPoints}</td>
+                                                    <td className="text-light bg-transparent">
+                                                        <div onClick={() => setMatchToDelete(match.id)} style={{cursor: 'pointer'}}>
+                                                            <i className="bi bi-x-square-fill text-danger"></i>
+                                                        </div>
+                                                        {matchToDelete === match.id && (
+                                                            <DeleteMatchPopUp
+                                                                matchId={match.id}
+                                                                onClose={() => setMatchToDelete(null)}
+                                                                setReload={setReload}
+                                                            />
+                                                        )}
+                                                    </td>
                                                 </tr>
                                             ))}
                                             </tbody>
@@ -131,4 +147,4 @@ const Overall = () => {
     )
 }
 
-export default Overall
+export default Matches

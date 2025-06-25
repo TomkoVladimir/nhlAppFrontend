@@ -1,9 +1,4 @@
-.table-width-responsive{
-    overflow-x: auto;
-    width: 100%;
-    max-width: 90vw;
-}
-
+/* Validation Pop UP */
 .validation-overlay {
     position: fixed;
     top: 0;
@@ -27,6 +22,7 @@
     text-align: center;
 }
 
+/* Homepage */
 .homepage-bg {
     background-image: url('assets/homeBg.jpg');
     background-size: cover;
@@ -62,39 +58,42 @@
     width: 300px;
 }
 
-.custom-striped tbody tr:nth-child(even) {
-    background-color: rgba(255, 255, 255, 0.1); /* or any subtle color */
+.table-width-responsive{
+    overflow-x: auto;
+    width: 100%;
+    max-width: 90vw;
 }
 
-.playoff-bg {
+/* Matches */
+.overall-bg {
     position: relative;
     height: 100vh;
     width: 100%;
     overflow: hidden;
 }
 
-.playoff-bg::before {
+.overall-bg::before {
     content: "";
     position: absolute;
     top: 0;
     left: 0;
     height: 100%;
     width: 100%;
-    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('assets/playoffBg.jpg');
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('assets/overallpageBg.jpg');
     background-size: cover;
     z-index: 0;
 }
 
-.playoff-bg > * {
+.overall-bg > * {
     position: relative;
     z-index: 1; /* Ensures content stays above the background image */
 }
 
-.w-score{
-    white-space: nowrap;
-    text-align: center;
+.custom-striped tbody tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.1); /* or any subtle color */
 }
 
+/* Stats */
 .stats-bg {
     position: relative;
     height: 100vh;
@@ -119,6 +118,7 @@
     z-index: 1; /* Ensures content stays above the background image */
 }
 
+/* Series */
 .series-bg {
     position: relative;
     height: 100vh;
@@ -147,6 +147,32 @@
     width: 100%;
 }
 
+/* Playoffs */
+.playoff-bg {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.playoff-bg::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('assets/playoffBg.jpg');
+    background-size: cover;
+    z-index: 0;
+}
+
+.playoff-bg > * {
+    position: relative;
+    z-index: 1; /* Ensures content stays above the background image */
+}
+
+/* Teams */
 .teams-bg {
     position: relative;
     height: 100vh;
@@ -171,6 +197,7 @@
     z-index: 1; /* Ensures content stays above the background image */
 }
 
+/* Players */
 .add-player-bg {
     position: relative;
     height: 100vh;
@@ -195,38 +222,11 @@
     z-index: 1; /* Ensures content stays above the background image */
 }
 
-.overall-bg {
-    position: relative;
-    height: 100vh;
-    width: 100%;
-    overflow: hidden;
-}
-
-.overall-bg::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    width: 100%;
-    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('assets/overallpageBg.jpg');
-    background-size: cover;
-    z-index: 0;
-}
-
-.overall-bg > * {
-    position: relative;
-    z-index: 1; /* Ensures content stays above the background image */
-}
-
-.responsive-width {
-    width: 100%;
-}
-
 .responsive-width-addPlayer {
     width: 100%;
 }
 
+/* Navbar */
 .navbar {
     display: none;
 }
@@ -263,6 +263,17 @@
 .fullscreen-menu a:hover {
     text-decoration: underline;
 }
+
+/* General Styles */
+.w-score{
+    white-space: nowrap;
+    text-align: center;
+}
+
+.responsive-width {
+    width: 100%;
+}
+
 
 @media (min-width: 768px) {
     .responsive-width {
@@ -331,17 +342,3 @@
     }
 
 }
-
-
-/*
-.table-container {
-    height: auto; !* Full screen height on small screens *!
-    overflow-y: visible;
-}
-
-@media (min-width: 768px) {
-    .table-container {
-        max-height: 700px; !* Scrollable on larger screens *!
-        height: auto; !* Don't force full height *!
-    }
-}*/

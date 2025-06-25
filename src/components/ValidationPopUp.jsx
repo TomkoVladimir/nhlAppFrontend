@@ -11,7 +11,7 @@ const ValidationPopup = ({ onConfirm, onCancel, error }) => {
     return (
         <div className="validation-overlay rounded-5">
             <div className="validation-modal rounded-5 m-3">
-                <h4 className="text-dark">Enter Code</h4>
+                <h4 className="text-dark pb-3">Enter Code</h4>
                 <form onSubmit={handleSubmit}>
                     <input
                         type="password"
