@@ -63,10 +63,10 @@ const Matches = () => {
                                                 <th>Home Team</th>
                                                 <th>Away Team</th>
                                                 <th>Score</th>
-                                                <th className="px-3">OT</th>
-                                                <th>HT Points</th>
-                                                <th>AT Points</th>
-                                                <th>Action</th>
+                                                <th title="Overtime" className="px-3">OT</th>
+                                                <th title="Home Team Points">HT PTS</th>
+                                                <th title="Away Team Points">AT PTS</th>
+                                                <th className="px-3">Action</th>
                                             </tr>
                                             </thead>
                                             <tbody>
@@ -106,14 +106,16 @@ const Matches = () => {
                                                         </div>
                                                     </td>
                                                     <td className="text-light bg-transparent w-score">{match.htScore} : {match.atScore}</td>
-                                                    <td className="text-light bg-transparent">{match.overTime ?
-                                                        <i className="bi bi-check"></i> : ""}</td>
+                                                    <td className="text-light bg-transparent">
+                                                        {match.overTime ? <i className="bi bi-check"></i> : ""}
+                                                    </td>
                                                     <td className="text-light bg-transparent">{match.htPoints}</td>
                                                     <td className="text-light bg-transparent">{match.atPoints}</td>
                                                     <td className="text-light bg-transparent">
-                                                        <div onClick={() => setMatchToDelete(match.id)} style={{cursor: 'pointer'}}>
-                                                            <i className="bi bi-x-square-fill text-danger"></i>
-                                                        </div>
+                                                        {match.seriesId ? <i title="Series match can not be deleted" className="bi bi-x-square-fill text-secondary"></i> :
+                                                            <div title="Delete match" onClick={() => setMatchToDelete(match.id)} style={{cursor: 'pointer'}}>
+                                                                <i className="bi bi-x-square-fill text-danger"></i>
+                                                            </div>}
                                                         {matchToDelete === match.id && (
                                                             <DeleteMatchPopUp
                                                                 matchId={match.id}
