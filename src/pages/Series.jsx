@@ -27,7 +27,7 @@ const Series = () => {
                 }
                 setOffset(offsetValue);
             })
-            .catch(err => console.error("Error fetching matches", err));
+            .catch(err => console.error("Error fetching series", err));
     };
 
     const handleLoadMore = () => {

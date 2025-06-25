@@ -85,9 +85,9 @@ export const AddSeriesPopUp = ({onClose, setReload}) => {
         <>
             <div className="popup bg-white p-4 rounded-5 shadow position-absolute top-50 start-50 translate-middle"
                  style={{zIndex: 999, width: '400px'}}>
-                <h4 className="mb-3 text-dark pb-3">New Series</h4>
+                <h4 className="mb-3 text-dark pb-3 text-center">New Series</h4>
 
-                <select className="form-select mb-2" value={newSeries.playerOneNickName}
+                <select className="form-select mb-2 rounded-5" value={newSeries.playerOneNickName}
                         onChange={e => setNewSeries({...newSeries, playerOneNickName: e.target.value})}>
                     <option value="">Select Home Player</option>
                     {players.map(((player, index) => (
@@ -95,7 +95,7 @@ export const AddSeriesPopUp = ({onClose, setReload}) => {
                     )))}
                 </select>
 
-                <select className="form-select mb-2" value={newSeries.playerTwoNickName}
+                <select className="form-select mb-2 rounded-5" value={newSeries.playerTwoNickName}
                         onChange={e => setNewSeries({...newSeries, playerTwoNickName: e.target.value})}>
                     <option value="">Select Away Player</option>
                     {players.map(((player, index) => (
@@ -103,14 +103,14 @@ export const AddSeriesPopUp = ({onClose, setReload}) => {
                     )))}
                 </select>
 
-                <select required className="form-select mb-2" value={newSeries.teamOneName} onChange={e => setNewSeries({...newSeries, teamOneName: e.target.value})}>
+                <select required className="form-select mb-2 rounded-5" value={newSeries.teamOneName} onChange={e => setNewSeries({...newSeries, teamOneName: e.target.value})}>
                     <option value="">Select Home Team</option>
                     {teams.map(team => (
                         <option key={team.id} value={team.name}>{team.name}</option>
                     ))}
                 </select>
 
-                <select required className="form-select mb-2" value={newSeries.teamTwoName} onChange={e => setNewSeries({...newSeries, teamTwoName: e.target.value})}>
+                <select required className="form-select mb-2 rounded-5" value={newSeries.teamTwoName} onChange={e => setNewSeries({...newSeries, teamTwoName: e.target.value})}>
                     <option value="">Select Away Team</option>
                     {teams.map(team => (
                         <option key={team.id} value={team.name}>{team.name}</option>

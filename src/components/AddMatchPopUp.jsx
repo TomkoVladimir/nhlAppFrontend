@@ -111,18 +111,18 @@ export const AddMatchPopUp = ({onClose, setReload}) => {
         <>
             <div className="popup bg-white p-4 rounded-5 shadow position-absolute top-50 start-50 translate-middle"
                  style={{zIndex: 999, width: '400px'}}>
-                <h4 className="mb-3">New Match</h4>
+                <h4 className="mb-3 text-center">New Match</h4>
                 <div className="mb-3">
                     <label className="form-label m-2">Match Date</label>
                     <DatePicker
                         selected={newMatch.matchDate}
                         onChange={(date) => setNewMatch({ ...newMatch, matchDate: dayjs(date).tz('Europe/Bratislava').format('YYYY-MM-DDTHH:mm:ss')})}
-                        className="form-control"
+                        className="form-control rounded-5"
                         dateFormat="dd/MM/yyyy"
                     />
                 </div>
 
-                <select className="form-select mb-2" value={newMatch.htPlayerNickName}
+                <select className="form-select mb-2 rounded-5" value={newMatch.htPlayerNickName}
                         onChange={e => setNewMatch({...newMatch, htPlayerNickName: e.target.value})}>
                     <option value="">Select Home Player</option>
                     {players.map((player, index) => (
@@ -130,7 +130,7 @@ export const AddMatchPopUp = ({onClose, setReload}) => {
                     ))}
                 </select>
 
-                <select className="form-select mb-2" value={newMatch.atPlayerNickName}
+                <select className="form-select mb-2 rounded-5" value={newMatch.atPlayerNickName}
                         onChange={e => setNewMatch({...newMatch, atPlayerNickName: e.target.value})}>
                     <option value="">Select Away Player</option>
                     {players.map((player, index) => (
@@ -138,27 +138,27 @@ export const AddMatchPopUp = ({onClose, setReload}) => {
                     ))}
                 </select>
 
-                <select className="form-select mb-2" value={newMatch.homeTeam} onChange={e => setNewMatch({...newMatch, homeTeam: e.target.value})}>
+                <select className="form-select mb-2 rounded-5" value={newMatch.homeTeam} onChange={e => setNewMatch({...newMatch, homeTeam: e.target.value})}>
                     <option value="">Select Home Team</option>
                     {teams.map(team => (
                         <option key={team.id} value={team.name}>{team.name}</option>
                     ))}
                 </select>
 
-                <select className="form-select mb-2" value={newMatch.awayTeam} onChange={e => setNewMatch({...newMatch, awayTeam: e.target.value})}>
+                <select className="form-select mb-2 rounded-5" value={newMatch.awayTeam} onChange={e => setNewMatch({...newMatch, awayTeam: e.target.value})}>
                     <option value="">Select Away Team</option>
                     {teams.map(team => (
                         <option key={team.id} value={team.name}>{team.name}</option>
                     ))}
                 </select>
 
-                <input type="number" className="form-control mb-2" placeholder="Home Score" value={newMatch.htScore} min="0"
+                <input type="number" className="form-control mb-2 rounded-5" placeholder="Home Score" value={newMatch.htScore} min="0"
                        onChange={e => setNewMatch({...newMatch, htScore: Math.max(0, +e.target.value)})}/>
-                <input type="number" className="form-control mb-2" placeholder="Away Score" value={newMatch.atScore} min="0"
+                <input type="number" className="form-control mb-2 rounded-5" placeholder="Away Score" value={newMatch.atScore} min="0"
                        onChange={e => setNewMatch({...newMatch, atScore: Math.max(0, +e.target.value)})}/>
 
                 <div className="form-check mb-3">
-                    <input className="form-check-input" type="checkbox" checked={newMatch.overTime}
+                    <input className="form-check-input rounded-5" type="checkbox" checked={newMatch.overTime}
                            onChange={e => setNewMatch({...newMatch, overTime: e.target.checked})}/>
                     <label className="form-check-label">Overtime</label>
                 </div>

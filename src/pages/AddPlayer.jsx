@@ -70,7 +70,7 @@ const AddPlayer = () => {
                                     <input
                                         type="text"
                                         maxLength={20}
-                                        className="form-control"
+                                        className="form-control rounded-5"
                                         id="firstName"
                                         value={player.firstName}
                                         onChange={handleChange}
@@ -82,7 +82,7 @@ const AddPlayer = () => {
                                     <input
                                         type="text"
                                         maxLength={20}
-                                        className="form-control"
+                                        className="form-control rounded-5"
                                         id="lastName"
                                         value={player.lastName}
                                         onChange={handleChange}
@@ -94,7 +94,7 @@ const AddPlayer = () => {
                                     <input
                                         type="text"
                                         maxLength={12}
-                                        className="form-control"
+                                        className="form-control rounded-5"
                                         id="nickName"
                                         value={player.nickName}
                                         onChange={handleChange}
