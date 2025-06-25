@@ -101,7 +101,7 @@ export const SeriesDetail = () => {
                                                             color: match.htScore < match.atScore ? 'greenyellow' : match.atScore == null ? 'white' : 'orangered',
                                                         }}>
                                                         {match.awayTeam.name}</td>
-                                                    <td className="bg-transparent px-4 text-white">{match.htScore} : {match.atScore}</td>
+                                                    <td className="bg-transparent px-4 text-white w-score">{match.htScore} : {match.atScore}</td>
                                                     <td className="bg-transparent px-4 text-white">{match.overTime ?
                                                         <i className="bi bi-check"></i> : ""}</td>
                                                     <td className="bg-transparent px-4 text-white">

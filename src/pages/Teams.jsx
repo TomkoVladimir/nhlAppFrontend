@@ -34,7 +34,7 @@ const Teams = () => {
         <Sidebar>
             <Navbar>
                 <div className="teams-bg p-5 d-flex flex-column align-items-center justify-content-center">
-                    <h2 className="text-white mb-4">Team Standings - Season 24/25</h2>
+                    <h2 className="text-white mb-4">Team Standings 24/25</h2>
                     <div className="d-flex flex-column flex-md-row">
                         <button className="btn m-4 rounded-5" style={{backgroundColor: 'white'}} onClick={generateRandomTeam} disabled={spinning}>
                             🎲 Generate Random Team

@@ -1,22 +1,71 @@
-import React, { useState } from 'react';
+import React, {useState} from 'react';
+import ValidationPopup from "./ValidationPopUp.jsx";
 
-export const EditMatchPopUp = ({ match, onClose, onSubmit }) => {
+export const EditMatchPopUp = ({match, onClose, onSubmit}) => {
     const [htScore, setHtScore] = useState(match.htScore);
     const [atScore, setAtScore] = useState(match.atScore);
     const [overTime, setOverTime] = useState(match.overTime || false);
+    const [showValidationPopUp, setShowValidationPopup] = useState(false);
+    const [validationError, setValidationError] = useState("");
+    const [error, setError] = useState(null);
 
-    const handleSave = () => {
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
+        if (htScore === null) {
+            setError("Add a Home score.");
+            return;
+        }
+
+        if (atScore === null) {
+            setError("Add an Away score.");
+            return;
+        }
+
+        if (htScore === atScore) {
+            setError("Match cannot end in a draw");
+            return;
+        }
+
+        if (overTime) {
+            if (htScore - atScore !== 1 && htScore - atScore !== -1) {
+                setError("In overtime the score difference must be 1.");
+                return;
+            }
+        }
+
+        setShowValidationPopup(true);
+    };
+
+    const handleCodeConfirm = (code) => {
         fetch(`http://localhost:8080/api/matches/${match.id}/finish?htScore=${htScore}&atScore=${atScore}&overTime=${overTime}`, {
-            method: 'PUT'
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                htScore,
+                atScore,
+                overTime,
+                validationCode: code
+            })
+        }).then(async res => {
+            if (res.ok) {
+                onSubmit(); // trigger refetch or update
+                setShowValidationPopup(false);
+                onClose();  // close popup
+            } else {
+                const errorData = await res.json();
+                setValidationError(errorData.error || "Failed to add update match.");
+            }
         })
-            .then(res => {
-                if (res.ok) {
-                    onSubmit(); // trigger refetch or update
-                    onClose();  // close popup
-                } else {
-                    alert("Failed to update match.");
-                }
+            .catch(err => {
+                console.error("Error:", err);
             });
+    };
+
+    const handleCodeCancel = () => {
+        setShowValidationPopup(false);
     };
 
     return (
@@ -34,11 +83,14 @@ export const EditMatchPopUp = ({ match, onClose, onSubmit }) => {
                        onChange={e => setOverTime(e.target.checked)}/>
                 <label className="form-check-label text-dark" htmlFor="otCheck">Overtime</label>
             </div>
+            {error && <div className="rounded-5 alert alert-danger mt-3 text-center">{error}</div>}
             <div className="d-flex justify-content-between">
-                <button className="btn btn-primary rounded-5" onClick={handleSave}>Submit</button>
+                <button className="btn btn-primary rounded-5" onClick={handleSubmit}>Submit</button>
                 <button className="btn btn-secondary rounded-5" onClick={() => onClose(false)}>Cancel</button>
             </div>
+            {showValidationPopUp && (
+                <ValidationPopup onConfirm={handleCodeConfirm} onCancel={handleCodeCancel} error={validationError}/>
+            )}
         </div>
-    )
-        ;
+    );
 };
