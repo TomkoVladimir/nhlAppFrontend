@@ -79,7 +79,7 @@ const Sidebar = ({children}) => {
                         </ul>
                     </div>
                 </div>
-                <div className="col-sm p-0 min-vh-100">
+                <div className="main-content col-sm p-0 min-vh-100">
                     {children}
                 </div>
             </div>

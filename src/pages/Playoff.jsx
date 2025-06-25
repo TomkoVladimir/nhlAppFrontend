@@ -47,14 +47,14 @@ const Playoff = () => {
                         {playOffList.length > 0 ? (
                             <div className="d-flex flex-column align-items-center"
                                  style={{
-                                     Height: '100vh',
+                                     height: '100vh',
                                      overflowY: 'auto',
                                      padding: '20px',
                                      width: '100%',
                                  }}>
                                 {playOffList.map(playOff => (
                                     <div key={playOff.playoffId}
-                                        /*onClick={() => navigate(`/series/${series.seriesId}`)}*/
+                                        onClick={() => navigate(`/playoff/${playOff.playoffId}`)}
                                          className="responsive-width-series mb-4 rounded-5 p-3 text-white"
                                          style={{
                                              cursor: 'pointer',
@@ -63,9 +63,68 @@ const Playoff = () => {
                                     >
                                         <div className="d-flex flex-column align-items-center">
                                             <h6 className="text-white">{new Intl.DateTimeFormat('en-GB').format(new Date(playOff.createdAt))}</h6>
-                                            <h5 className="text-white mb-4 mt-3">{playOff.playoffTitle}</h5>
-
-                                            <p className="text-white mt-3">{playOff.finalsCompleted ? playOff.winner + " 🏆" : "In progress ⌛️"}</p>
+                                            <h4 className="text-white mb-4 mt-3">{playOff.playoffTitle}</h4>
+                                            <div className="d-flex flex-row justify-content-center gap-4">
+                                                <div className="d-flex flex-column justify-content-center align-items-center text-center">
+                                                    <h5 className="text-white mt-3">{playOff.series[0].playerOneNickName}</h5>
+                                                    <p className="text-white text-center m-0">{playOff.series[0].teamOneName.name}</p>
+                                                    <img src={playOff.series[0].teamOneName.logo}
+                                                         alt={playOff.series[0].teamOneName.name}
+                                                         style={{width: '60px', height: '60px'}}
+                                                         loading="lazy"/>
+                                                </div>
+                                                <div className="d-flex flex-column justify-content-center align-items-center text-center">
+                                                    <h5 className="text-white mt-3">{playOff.series[0].playerTwoNickName}</h5>
+                                                    <p className="text-white text-center m-0">{playOff.series[0].teamTwoName.name}</p>
+                                                    <img src={playOff.series[0].teamTwoName.logo}
+                                                         alt={playOff.series[0].teamTwoName.name}
+                                                         style={{width: '60px', height: '60px'}}
+                                                         loading="lazy"/>
+                                                </div>
+                                            </div>
+                                            <div className="d-flex flex-row justify-content-center gap-5">
+                                                <div className="d-flex flex-column justify-content-center align-items-center text-center">
+                                                    <h5 className="text-white mt-3">{playOff.series[1].playerOneNickName}</h5>
+                                                    <p className="text-white text-center m-0">{playOff.series[1].teamOneName.name}</p>
+                                                    <img src={playOff.series[1].teamOneName.logo}
+                                                         alt={playOff.series[1].teamOneName.name}
+                                                         style={{width: '60px', height: '60px'}}
+                                                         loading="lazy"/>
+                                                </div>
+                                                <div className="d-flex flex-column justify-content-center align-items-center text-center">
+                                                    <h5 className="text-white mt-3">{playOff.series[1].playerTwoNickName}</h5>
+                                                    <p className="text-white text-center m-0">{playOff.series[1].teamTwoName.name}</p>
+                                                    <img src={playOff.series[1].teamTwoName.logo}
+                                                         alt={playOff.series[1].teamTwoName.name}
+                                                         style={{width: '60px', height: '60px'}}
+                                                         loading="lazy"/>
+                                                </div>
+                                            </div>
+                                            {playOff.finalsCompleted && (
+                                                <div className="p-2 pt-4">
+                                                    <table>
+                                                        <tbody>
+                                                        <tr>
+                                                            <td className="text-white text-start px-1">1st </td>
+                                                            <td className="text-white text-end px-1">🥇</td>
+                                                            <td className="text-white px-1">{playOff.winner}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="text-white text-start px-1">2nd </td>
+                                                            <td className="text-white text-end px-1">🥈</td>
+                                                            <td className="text-white px-1">{playOff.secondPlace}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td className="text-white text-start px-1">3rd </td>
+                                                            <td className="text-white text-end px-1">🥉</td>
+                                                            <td className="text-white px-1">{playOff.thirdPlace}</td>
+                                                        </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            )}
+                                            <p className="text-white fw-bold mt-3">{playOff.finalsCompleted ?  "Congratulations " + playOff.winner + " 🏆" : "In" +
+                                                " progress ⌛️"}</p>
                                         </div>
                                     </div>
                                 ))}

@@ -47,7 +47,7 @@ const Series = () => {
                         {seriesList.length > 0 ? (
                             <div className="d-flex flex-column align-items-center"
                                  style={{
-                                     Height: '100vh',
+                                     height: '100vh',
                                      overflowY: 'auto',
                                      padding: '20px',
                                      width: '100%',

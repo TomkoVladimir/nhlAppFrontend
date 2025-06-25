@@ -32,7 +32,7 @@
     position: relative;
 }
 
-.topPlayers{
+.topPlayers {
     position: absolute;
     left: 0;
     bottom: 0;
@@ -58,7 +58,7 @@
     width: 300px;
 }
 
-.table-width-responsive{
+.table-width-responsive {
     overflow-x: auto;
     width: 100%;
     max-width: 90vw;
@@ -143,8 +143,16 @@
     z-index: 1; /* Ensures content stays above the background image */
 }
 
-.responsive-width-series{
+.responsive-width-series {
     width: 100%;
+}
+
+.series-details {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
 }
 
 /* Playoffs */
@@ -170,6 +178,23 @@
 .playoff-bg > * {
     position: relative;
     z-index: 1; /* Ensures content stays above the background image */
+}
+
+/* Semifinals */
+.semifinals {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+
+.finals {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
 }
 
 /* Teams */
@@ -265,7 +290,7 @@
 }
 
 /* General Styles */
-.w-score{
+.w-score {
     white-space: nowrap;
     text-align: center;
 }
@@ -274,11 +299,21 @@
     width: 100%;
 }
 
+.sidebar {
+    width: 140px;
+    position: relative;
+    z-index: 1;
+}
+
+.main-content {
+    padding-left: 250px;
+}
 
 @media (min-width: 768px) {
     .responsive-width {
         width: 50%;
     }
+
     .responsive-width-addPlayer {
         width: 35%;
     }
@@ -289,7 +324,7 @@
         width: 50%;
     }
 
-    .responsive-width-series{
+    .responsive-width-series {
         width: 500px;
     }
 }
@@ -300,12 +335,26 @@
     }
 }
 
-@media (max-width: 768px) {
-    .sidebar {
-        display: none;
+@media (max-width: 1600px) {
+
+    .semifinals {
+        flex-direction: column; /* Stack semifinals vertically on smaller screens */
+        align-items: center;
     }
+
+    .series-details {
+        flex-direction: column; /* Stack semifinals vertically on smaller screens */
+        align-items: center;
+    }
+}
+
+@media (max-width: 1100px) {
+    .sidebar {
+        display: none !important; /* Hide sidebar on smaller screens */
+    }
+
     .navbar {
-        display: block;
+        display: block !important; /* Show navbar on smaller screens */
     }
 
     .homepage-bg {
