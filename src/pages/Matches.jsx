@@ -51,7 +51,7 @@ const Matches = () => {
                         {showPopup && <AddMatchPopUp onClose={setShowPopup} setReload={setReload}></AddMatchPopUp>}
                         {loading ? (
                             <h3 className="text-center text-white bg-dark p-3 rounded-5">
-                                Loading matches... ⏳
+                                Loading matches...⏳
                             </h3>
                         ) : (
                             <div className=" rounded-4 overflow-hidden border border-light">
