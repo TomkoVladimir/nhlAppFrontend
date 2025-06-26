@@ -9,6 +9,7 @@ const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 const Series = () => {
     const [seriesList, setSeriesList] = useState([]);
     const [showPopup, setShowPopup] = useState(false);
+    const [loading, setLoading] = useState(true);
     const [reload, setReload] = useState(false);
     const navigate = useNavigate();
     const [offset, setOffset] = useState(0);
@@ -19,6 +20,7 @@ const Series = () => {
     }, [reload]);
 
     const fetchSeries = (offsetValue) => {
+        setLoading(true);
         fetch(`${apiBaseUrl}/api/series?limit=${limit}&offset=${offsetValue}`)
             .then(res => res.json())
             .then(data => {
@@ -29,7 +31,8 @@ const Series = () => {
                 }
                 setOffset(offsetValue);
             })
-            .catch(err => console.error("Error fetching series", err));
+            .catch(err => console.error("Error fetching series", err))
+            .finally(() => setLoading(false));
     };
 
     const handleLoadMore = () => {
@@ -46,7 +49,11 @@ const Series = () => {
                             + Add Series
                         </button>
                         {showPopup && <AddSeriesPopUp onClose={setShowPopup} setReload={setReload}></AddSeriesPopUp>}
-                        {seriesList.length > 0 ? (
+                        {loading ? (
+                            <h3 className="text-center text-white bg-dark p-3 rounded-5">
+                                Loading series... ⏳
+                            </h3>
+                        ) : (
                             <div className="d-flex flex-column align-items-center"
                                  style={{
                                      height: '100vh',
@@ -99,8 +106,6 @@ const Series = () => {
                                     </div>
                                 )}
                             </div>
-                        ) : (
-                            <h3 className="text-center text-white bg-dark p-3 rounded-5">Loading series... ⏳</h3>
                         )}
                     </div>
                 </div>

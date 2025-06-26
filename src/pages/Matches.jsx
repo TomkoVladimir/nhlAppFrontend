@@ -10,6 +10,7 @@ const Matches = () => {
     const [matches, setMatches] = useState([]);
     const [matchToDelete, setMatchToDelete] = useState(null);
     const [showPopup, setShowPopup] = useState(false);
+    const [loading, setLoading] = useState(true);
     const [reload, setReload] = useState(false);
     const [offset, setOffset] = useState(0);
     const limit = 15;
@@ -19,6 +20,7 @@ const Matches = () => {
     }, [reload]);
 
     const fetchMatches = (offsetValue) => {
+        setLoading(true);
         fetch(`${apiBaseUrl}/api/matches?limit=${limit}&offset=${offsetValue}`)
             .then(res => res.json())
             .then(data => {
@@ -29,7 +31,8 @@ const Matches = () => {
                 }
                 setOffset(offsetValue);
             })
-            .catch(err => console.error("Error fetching matches", err));
+            .catch(err => console.error("Error fetching matches", err))
+            .finally(() => setLoading(false));
     };
 
     const handleLoadMore = () => {
@@ -46,7 +49,11 @@ const Matches = () => {
                             + Add Match
                         </button>
                         {showPopup && <AddMatchPopUp onClose={setShowPopup} setReload={setReload}></AddMatchPopUp>}
-                        {matches.length > 0 ? (
+                        {loading ? (
+                            <h3 className="text-center text-white bg-dark p-3 rounded-5">
+                                Loading matches... ⏳
+                            </h3>
+                        ) : (
                             <div className=" rounded-4 overflow-hidden border border-light">
                                 <div style={{
                                     maxHeight: '75vh',
@@ -113,8 +120,10 @@ const Matches = () => {
                                                     <td className="text-light bg-transparent">{match.htPoints}</td>
                                                     <td className="text-light bg-transparent">{match.atPoints}</td>
                                                     <td className="text-light bg-transparent">
-                                                        {match.seriesId ? <i title="Series match can not be deleted" className="bi bi-x-square-fill text-secondary"></i> :
-                                                            <div title="Delete match" onClick={() => setMatchToDelete(match.id)} style={{cursor: 'pointer'}}>
+                                                        {match.seriesId ? <i title="Series match can not be deleted"
+                                                                             className="bi bi-x-square-fill text-secondary"></i> :
+                                                            <div title="Delete match" onClick={() => setMatchToDelete(match.id)}
+                                                                 style={{cursor: 'pointer'}}>
                                                                 <i className="bi bi-x-square-fill text-danger"></i>
                                                             </div>}
                                                         {matchToDelete === match.id && (
@@ -140,8 +149,6 @@ const Matches = () => {
                                     </div>
                                 </div>
                             </div>
-                        ) : (
-                            <h3 className="text-center text-white bg-dark p-3 rounded-5">Loading matches... ⏳</h3>
                         )}
                     </div>
                 </div>

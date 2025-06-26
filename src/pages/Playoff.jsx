@@ -9,6 +9,7 @@ const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 const Playoff = () => {
     const [playOffList, setPlayOffList] = useState([]);
     const [showPopup, setShowPopup] = useState(false);
+    const [loading, setLoading] = useState(true);
     const [reload, setReload] = useState(false);
     const navigate = useNavigate();
     const [offset, setOffset] = useState(0);
@@ -19,6 +20,7 @@ const Playoff = () => {
     }, [reload]);
 
     const fetchPlayOffs = (offsetValue) => {
+        setLoading(true);
         fetch(`${apiBaseUrl}/api/playoffs?limit=${limit}&offset=${offsetValue}`)
             .then(res => res.json())
             .then(data => {
@@ -29,7 +31,8 @@ const Playoff = () => {
                 }
                 setOffset(offsetValue);
             })
-            .catch(err => console.error("Error fetching playoffs", err));
+            .catch(err => console.error("Error fetching playoffs", err))
+            .finally(() => setLoading(false));
     };
 
     const handleLoadMore = () => {
@@ -46,7 +49,11 @@ const Playoff = () => {
                             + New Play-Off
                         </button>
                         {showPopup && <AddPlayOffPopUp onClose={setShowPopup} setReload={setReload}></AddPlayOffPopUp>}
-                        {playOffList.length > 0 ? (
+                        {loading ? (
+                            <h3 className="text-center text-white bg-dark p-3 rounded-5">
+                                Loading play-offs... ⏳
+                            </h3>
+                        ) : (
                             <div className="d-flex flex-column align-items-center"
                                  style={{
                                      height: '100vh',
@@ -56,7 +63,7 @@ const Playoff = () => {
                                  }}>
                                 {playOffList.map(playOff => (
                                     <div key={playOff.playoffId}
-                                        onClick={() => navigate(`/playoff/${playOff.playoffId}`)}
+                                         onClick={() => navigate(`/playoff/${playOff.playoffId}`)}
                                          className="responsive-width-series mb-4 rounded-5 p-3 text-white"
                                          style={{
                                              cursor: 'pointer',
@@ -107,17 +114,17 @@ const Playoff = () => {
                                                     <table>
                                                         <tbody>
                                                         <tr>
-                                                            <td className="text-white text-start px-1">1st </td>
+                                                            <td className="text-white text-start px-1">1st</td>
                                                             <td className="text-white text-end px-1">🥇</td>
                                                             <td className="text-white px-1">{playOff.winner}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className="text-white text-start px-1">2nd </td>
+                                                            <td className="text-white text-start px-1">2nd</td>
                                                             <td className="text-white text-end px-1">🥈</td>
                                                             <td className="text-white px-1">{playOff.secondPlace}</td>
                                                         </tr>
                                                         <tr>
-                                                            <td className="text-white text-start px-1">3rd </td>
+                                                            <td className="text-white text-start px-1">3rd</td>
                                                             <td className="text-white text-end px-1">🥉</td>
                                                             <td className="text-white px-1">{playOff.thirdPlace}</td>
                                                         </tr>
@@ -125,7 +132,7 @@ const Playoff = () => {
                                                     </table>
                                                 </div>
                                             )}
-                                            <p className="text-white fw-bold mt-3">{playOff.finalsCompleted ?  "Congratulations " + playOff.winner + " 🏆" : "In" +
+                                            <p className="text-white fw-bold mt-3">{playOff.finalsCompleted ? "Congratulations " + playOff.winner + " 🏆" : "In" +
                                                 " progress ⌛️"}</p>
                                         </div>
                                     </div>
@@ -138,10 +145,7 @@ const Playoff = () => {
                                         </button>
                                     </div>
                                 )}
-                            </div>
-                        ) : (
-                            <h3 className="text-center text-white bg-dark p-3 rounded-5">Loading series... ⏳</h3>
-                        )}
+                            </div>)}
                     </div>
                 </div>
             </Navbar>
