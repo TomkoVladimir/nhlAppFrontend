@@ -4,6 +4,8 @@ import {Navbar} from "../components/Navbar.jsx";
 import {useNavigate} from "react-router-dom";
 import {AddSeriesPopUp} from "../components/AddSeriesPopUp.jsx";
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
 const Series = () => {
     const [seriesList, setSeriesList] = useState([]);
     const [showPopup, setShowPopup] = useState(false);
@@ -17,7 +19,7 @@ const Series = () => {
     }, [reload]);
 
     const fetchSeries = (offsetValue) => {
-        fetch(`http://localhost:8080/api/series?limit=${limit}&offset=${offsetValue}`)
+        fetch(`${apiBaseUrl}/api/series?limit=${limit}&offset=${offsetValue}`)
             .then(res => res.json())
             .then(data => {
                 if (offsetValue === 0) {

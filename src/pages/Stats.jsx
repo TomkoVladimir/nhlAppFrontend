@@ -2,6 +2,8 @@ import React, {useEffect, useState} from 'react'
 import Sidebar from "../components/Sidebar.jsx";
 import {Navbar} from "../components/Navbar.jsx";
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
 const Stats = () => {
     const [stats, setStats] = useState([]);
     const [favTeams, setFavTeams] = useState([]);
@@ -9,13 +11,13 @@ const Stats = () => {
 
     useEffect(() => {
         // Fetch stats
-        fetch('http://localhost:8080/api/stats')
+        fetch(`${apiBaseUrl}/api/stats`)
             .then(res => res.json())
             .then(data => setStats(data))
             .catch(console.error);
 
         // Fetch favorite teams
-        fetch('http://localhost:8080/api/player-team-counters/favouriteTeams')
+        fetch(`${apiBaseUrl}/api/player-team-counters/favouriteTeams`)
             .then(res => res.json())
             .then(data => setFavTeams(data))
             .catch(console.error);

@@ -3,6 +3,8 @@ import Sidebar from "../components/Sidebar.jsx";
 import {Navbar} from "../components/Navbar.jsx";
 import ValidationPopup from "../components/ValidationPopUp.jsx";
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
 const AddPlayer = () => {
     const [confirmation, setConfirmation] = useState(false);
     const [showValidationPopUp, setShowValidationPopup] = useState(false);
@@ -15,7 +17,7 @@ const AddPlayer = () => {
     });
 
     const handleCodeConfirm = (code) => {
-        fetch("http://localhost:8080/api/players", {
+        fetch(`${apiBaseUrl}/api/players`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

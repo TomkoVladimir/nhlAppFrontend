@@ -2,6 +2,8 @@ import React, {useEffect, useState} from "react";
 import DatePicker from "react-datepicker";
 import ValidationPopup from "./ValidationPopUp.jsx";
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
 export const AddSeriesPopUp = ({onClose, setReload}) => {
     const [players, setPlayers] = useState([]);
     const [teams, setTeams] = useState([]);
@@ -17,11 +19,11 @@ export const AddSeriesPopUp = ({onClose, setReload}) => {
 
     // Fetch players and teams for dropdowns
     useEffect(() => {
-        fetch("http://localhost:8080/api/players")
+        fetch(`${apiBaseUrl}/api/players`)
             .then(res => res.json())
             .then(setPlayers);
 
-        fetch("http://localhost:8080/api/teams")
+        fetch(`${apiBaseUrl}/api/teams`)
             .then(res => res.json())
             .then(setTeams);
     }, []);
@@ -58,7 +60,7 @@ export const AddSeriesPopUp = ({onClose, setReload}) => {
     };
 
     const handleCodeConfirm = (code) => {
-        fetch("http://localhost:8080/api/series", {
+        fetch(`${apiBaseUrl}/api/series`, {
             method: "POST",
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({...newSeries, validationCode: code})

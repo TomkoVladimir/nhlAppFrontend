@@ -1,6 +1,8 @@
 import React, {useState} from "react";
 import ValidationPopup from "./ValidationPopUp.jsx";
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
 export const DeleteMatchPopUp = ({matchId, onClose, setReload}) => {
     const [showValidationPopUp, setShowValidationPopup] = useState(false);
     const [validationError, setValidationError] = useState("");
@@ -13,7 +15,7 @@ export const DeleteMatchPopUp = ({matchId, onClose, setReload}) => {
 
     const handleCodeConfirm = async (validationCode) => {
         try {
-            const response = await fetch(`http://localhost:8080/api/matches/${matchId}`, {
+            const response = await fetch(`${apiBaseUrl}/api/matches/${matchId}`, {
                 method: "DELETE",
                 headers: {
                     "Content-Type": "application/json"

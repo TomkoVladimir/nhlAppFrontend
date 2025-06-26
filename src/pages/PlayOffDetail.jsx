@@ -4,6 +4,8 @@ import React, {useEffect, useState} from "react";
 import {useNavigate, useParams} from "react-router-dom";
 import {SeriesBlock} from "../components/SeriesBlock.jsx";
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
 export const PlayOffDetail = () => {
     const {id} = useParams();
     const navigate = useNavigate();
@@ -11,7 +13,7 @@ export const PlayOffDetail = () => {
 
     // Fetch series details
     useEffect(() => {
-        fetch(`http://localhost:8080/api/playoffs/${id}`)
+        fetch(`${apiBaseUrl}/api/playoffs/${id}`)
             .then(res => res.json())
             .then(data => {
                 setPlayOffDetails(data);

@@ -4,6 +4,8 @@ import React, {useEffect, useState} from "react";
 import {useNavigate, useParams} from "react-router-dom";
 import {EditMatchPopUp} from "../components/EditMatchPopUp.jsx";
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
 export const SeriesDetail = () => {
     const {id} = useParams(); // gets seriesId from the URL
     const [series, setSeries] = useState(null);
@@ -14,7 +16,7 @@ export const SeriesDetail = () => {
 
     // Fetch series details
     useEffect(() => {
-        fetch(`http://localhost:8080/api/series/${id}`)
+        fetch(`${apiBaseUrl}/api/series/${id}`)
             .then(res => res.json())
             .then(data => {
                 setSeries(data);
@@ -22,7 +24,7 @@ export const SeriesDetail = () => {
                 // Then fetch all matches
                 if (data.matchIds?.length) {
                     Promise.all(data.matchIds.map(matchId =>
-                        fetch(`http://localhost:8080/api/matches/${matchId}`).then(res => res.json())
+                        fetch(`${apiBaseUrl}/api/matches/${matchId}`).then(res => res.json())
                     )).then(matches => {
                         const sorted = matches.sort((a, b) => a.id - b.id); // sort ascending
                         setMatches(sorted);

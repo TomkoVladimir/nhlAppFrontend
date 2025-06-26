@@ -4,6 +4,8 @@ import {Navbar} from "../components/Navbar.jsx";
 import {useNavigate} from "react-router-dom";
 import {AddPlayOffPopUp} from "../components/AddPlayOffPopUp.jsx";
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
 const Playoff = () => {
     const [playOffList, setPlayOffList] = useState([]);
     const [showPopup, setShowPopup] = useState(false);
@@ -17,7 +19,7 @@ const Playoff = () => {
     }, [reload]);
 
     const fetchPlayOffs = (offsetValue) => {
-        fetch(`http://localhost:8080/api/playoffs?limit=${limit}&offset=${offsetValue}`)
+        fetch(`${apiBaseUrl}/api/playoffs?limit=${limit}&offset=${offsetValue}`)
             .then(res => res.json())
             .then(data => {
                 if (offsetValue === 0) {

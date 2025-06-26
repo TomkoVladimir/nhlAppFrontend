@@ -1,6 +1,8 @@
 import React, {useEffect, useState} from "react";
 import ValidationPopup from "./ValidationPopUp.jsx";
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
 export const AddPlayOffPopUp = ({onClose, setReload}) => {
     const [players, setPlayers] = useState([]);
     const [teams, setTeams] = useState([]);
@@ -21,11 +23,11 @@ export const AddPlayOffPopUp = ({onClose, setReload}) => {
 
     // Fetch players and teams for dropdowns
     useEffect(() => {
-        fetch("http://localhost:8080/api/players")
+        fetch(`${apiBaseUrl}/api/players`)
             .then(res => res.json())
             .then(setPlayers);
 
-        fetch("http://localhost:8080/api/teams")
+        fetch(`${apiBaseUrl}/api/teams`)
             .then(res => res.json())
             .then(setTeams);
     }, []);
@@ -62,7 +64,7 @@ export const AddPlayOffPopUp = ({onClose, setReload}) => {
     };
 
     const handleCodeConfirm = (code) => {
-        fetch("http://localhost:8080/api/playoffs", {
+        fetch(`${apiBaseUrl}/api/playoffs`, {
             method: "POST",
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({...newPlayOff, validationCode: code})

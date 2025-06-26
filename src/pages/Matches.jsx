@@ -4,11 +4,12 @@ import Sidebar from "../components/Sidebar.jsx";
 import {Navbar} from "../components/Navbar.jsx";
 import {DeleteMatchPopUp} from "../components/DeleteMatchPopUp.jsx";
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
 const Matches = () => {
     const [matches, setMatches] = useState([]);
     const [matchToDelete, setMatchToDelete] = useState(null);
     const [showPopup, setShowPopup] = useState(false);
-    const [showDeletePopup, setShowDeletePopup] = useState(false);
     const [reload, setReload] = useState(false);
     const [offset, setOffset] = useState(0);
     const limit = 15;
@@ -18,7 +19,7 @@ const Matches = () => {
     }, [reload]);
 
     const fetchMatches = (offsetValue) => {
-        fetch(`http://localhost:8080/api/matches?limit=${limit}&offset=${offsetValue}`)
+        fetch(`${apiBaseUrl}/api/matches?limit=${limit}&offset=${offsetValue}`)
             .then(res => res.json())
             .then(data => {
                 if (offsetValue === 0) {

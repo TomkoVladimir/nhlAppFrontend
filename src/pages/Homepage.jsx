@@ -3,13 +3,15 @@ import logo from '../assets/nhlLogo.png'
 import {Navbar} from "../components/Navbar.jsx";
 import Sidebar from "../components/Sidebar.jsx";
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
 const Homepage = () => {
     const [allStats, setAllStats] = useState([])
 
     useEffect(() => {
         const fetchStats = async () => {
             try {
-                const response = await fetch("http://localhost:8080/api/stats/efficiency");
+                const response = await fetch(`${apiBaseUrl}/api/stats/efficiency`);
                 if (!response.ok) {
                     throw new Error("Failed to fetch stats");
                 }

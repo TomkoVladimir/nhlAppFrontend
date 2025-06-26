@@ -2,13 +2,15 @@ import React, {useEffect, useState} from 'react';
 import Sidebar from "../components/Sidebar.jsx";
 import {Navbar} from "../components/Navbar.jsx";
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
 const Teams = () => {
     const [teams, setTeams] = useState([]);
     const [randomTeam, setRandomTeam] = useState(null);
     const [spinning, setSpinning] = useState(false);
 
     useEffect(() => {
-        fetch("http://localhost:8080/api/teams")
+        fetch(`${apiBaseUrl}/api/teams`)
             .then(res => res.json())
             .then(setTeams)
             .catch(err => console.error("Failed to fetch teams:", err));

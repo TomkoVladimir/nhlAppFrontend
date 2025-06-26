@@ -1,6 +1,8 @@
 import React, {useState} from 'react';
 import ValidationPopup from "./ValidationPopUp.jsx";
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
 export const EditMatchPopUp = ({match, onClose, onSubmit}) => {
     const [htScore, setHtScore] = useState(match.htScore);
     const [atScore, setAtScore] = useState(match.atScore);
@@ -38,7 +40,7 @@ export const EditMatchPopUp = ({match, onClose, onSubmit}) => {
     };
 
     const handleCodeConfirm = (code) => {
-        fetch(`http://localhost:8080/api/matches/${match.id}/finish?htScore=${htScore}&atScore=${atScore}&overTime=${overTime}`, {
+        fetch(`${apiBaseUrl}/api/matches/${match.id}/finish?htScore=${htScore}&atScore=${atScore}&overTime=${overTime}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json'
