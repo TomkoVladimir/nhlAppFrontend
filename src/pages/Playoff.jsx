@@ -137,7 +137,7 @@ const Playoff = () => {
                                         </div>
                                     </div>
                                 ))}
-                                {playOffList.length % limit === 0 && (
+                                {playOffList.length > 0 && playOffList.length % limit === 0 && (
                                     <div className="d-flex justify-content-center">
                                         <button className=" btn btn-outline-light m-2 p-1 px-3 rounded-5"
                                                 onClick={handleLoadMore}>
