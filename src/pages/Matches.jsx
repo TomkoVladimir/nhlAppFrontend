@@ -75,14 +75,14 @@ const Matches = () => {
                                                     <td className="text-light bg-transparent px-4">{new Date(match.matchDate).toLocaleDateString('en-GB')}</td>
                                                     <td className="bg-transparent px-4"
                                                         style={{
-                                                            color: match.htPoints > 1 ? 'greenyellow' : match.htPoints == null ? 'white' : 'orangered',
+                                                            color: match.htPoints > 1 ? '#B0DB9C' : match.htPoints == null ? 'white' : '#FE5D26',
                                                             fontWeight: match.htPoints > 1 ? 'bold' : '',
                                                         }}>
                                                         {match.htPlayerNickName}
                                                     </td>
                                                     <td className="bg-transparent px-4"
                                                         style={{
-                                                            color: match.atPoints > 1 ? 'greenyellow' : match.atPoints == null ? 'white' : 'orangered',
+                                                            color: match.atPoints > 1 ? '#B0DB9C' : match.atPoints == null ? 'white' : '#FE5D26',
                                                             fontWeight: match.atPoints > 1 ? 'bold' : '',
                                                         }}>
                                                         {match.atPlayerNickName}

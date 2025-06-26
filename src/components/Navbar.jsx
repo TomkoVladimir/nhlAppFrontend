@@ -34,7 +34,7 @@ export const Navbar = ({children}) => {
                                          className={({isActive}) =>
                                              isActive ? "nav-link text-primary" : "nav-link text-light"
                                          }>
-                                    <p className="m-0">Matches</p>
+                                    <p className="m-0 fw-bold fs-3">Matches</p>
                                 </NavLink>
                             </li>
                             <li>
@@ -43,7 +43,7 @@ export const Navbar = ({children}) => {
                                          className={({isActive}) =>
                                              isActive ? "nav-link text-primary" : "nav-link text-light"
                                          }>
-                                    <p className="m-0">Stats</p>
+                                    <p className="m-0 fw-bold fs-3">Stats</p>
                                 </NavLink>
                             </li>
                             <li className="nav-item">
@@ -52,7 +52,7 @@ export const Navbar = ({children}) => {
                                          className={({isActive}) =>
                                              isActive ? "nav-link text-primary" : "nav-link text-light"
                                          }>
-                                    <p className="m-0">Series</p>
+                                    <p className="m-0 fw-bold fs-3">Series</p>
                                 </NavLink>
                             </li>
                             <li>
@@ -61,7 +61,7 @@ export const Navbar = ({children}) => {
                                          className={({isActive}) =>
                                              isActive ? "nav-link text-primary" : "nav-link text-light"
                                          }>
-                                    <p className="m-0">Play-off</p>
+                                    <p className="m-0 fw-bold fs-3">Play-off</p>
                                 </NavLink>
                             </li>
                             <li>
@@ -71,7 +71,7 @@ export const Navbar = ({children}) => {
                                              isActive ? "nav-link text-primary" : "nav-link text-light"
                                          }
                                 >
-                                    <p className="m-0">Teams</p>
+                                    <p className="m-0 fw-bold fs-3">Teams</p>
                                 </NavLink>
                             </li>
                             <li>
@@ -80,7 +80,7 @@ export const Navbar = ({children}) => {
                                          className={({isActive}) =>
                                              isActive ? "nav-link text-primary" : "nav-link text-light"
                                          }>
-                                    <p className="m-0">Add player</p>
+                                    <p className="m-0 fw-bold fs-3">Add player</p>
                                 </NavLink>
                             </li>
                         </ul>

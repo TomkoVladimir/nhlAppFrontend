@@ -11,11 +11,11 @@ const ValidationPopup = ({ onConfirm, onCancel, error }) => {
     return (
         <div className="validation-overlay rounded-5">
             <div className="validation-modal rounded-5 m-3">
-                <h4 className="text-dark pb-3">Enter Code</h4>
+                <h4 className="text-dark pb-3 text-center">Enter Code</h4>
                 <form onSubmit={handleSubmit}>
                     <input
                         type="password"
-                        className="form-control mb-3 rounded-5"
+                        className="form-control mb-3 rounded-5 text-center"
                         placeholder="Validation Code"
                         value={code}
                         onChange={(e) => setCode(e.target.value)}

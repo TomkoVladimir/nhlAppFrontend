@@ -73,13 +73,13 @@ export const EditMatchPopUp = ({match, onClose, onSubmit}) => {
              style={{zIndex: 999, width: '400px'}}>
             <h4 className="mb-3 text-dark">Edit Match #{match.id}</h4>
 
-            <input type="number" className="form-control mb-2" placeholder="Home Score" value={htScore ?? ""} min="0"
+            <input type="number" className="form-control mb-2 rounded-5" placeholder="Home Score" value={htScore ?? ""} min="0"
                    onChange={e => setHtScore(Math.max(0, +e.target.value))}/>
-            <input type="number" className="form-control mb-2" placeholder="Away Score" value={atScore ?? ""} min="0"
+            <input type="number" className="form-control mb-2 rounded-5" placeholder="Away Score" value={atScore ?? ""} min="0"
                    onChange={e => setAtScore(Math.max(0, +e.target.value))}/>
 
             <div className="form-check mb-3">
-                <input className="form-check-input" type="checkbox" checked={overTime ?? ""} id="otCheck"
+                <input className="form-check-input rounded-5" type="checkbox" checked={overTime ?? ""} id="otCheck"
                        onChange={e => setOverTime(e.target.checked)}/>
                 <label className="form-check-label text-dark" htmlFor="otCheck">Overtime</label>
             </div>

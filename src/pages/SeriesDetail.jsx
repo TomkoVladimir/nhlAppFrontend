@@ -99,12 +99,12 @@ export const SeriesDetail = () => {
                                                                 <td className="bg-transparent px-4 text-white">{new Date(match.matchDate).toLocaleDateString('en-GB')}</td>
                                                                 <td className="bg-transparent px-4"
                                                                     style={{
-                                                                        color: match.htScore > match.atScore ? 'greenyellow' : match.htScore == null ? 'white' : 'orangered',
+                                                                        color: match.htScore > match.atScore ? '#B0DB9C' : match.htScore == null ? 'white' : '#FE5D26',
                                                                     }}
                                                                 >{match.homeTeam.name}</td>
                                                                 <td className="bg-transparent px-4"
                                                                     style={{
-                                                                        color: match.htScore < match.atScore ? 'greenyellow' : match.atScore == null ? 'white' : 'orangered',
+                                                                        color: match.htScore < match.atScore ? '#B0DB9C' : match.atScore == null ? 'white' : '#FE5D26',
                                                                     }}>
                                                                     {match.awayTeam.name}</td>
                                                                 <td className="bg-transparent px-4 text-white w-score">{match.htScore} : {match.atScore}</td>
