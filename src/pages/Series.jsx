@@ -81,8 +81,10 @@ const Series = () => {
                                                          style={{width: '60px', height: '60px'}}
                                                          loading="lazy"/>
                                                 </div>
-                                                <div className="d-flex flex-column justify-content-center align-items-center mx-4">
-                                                    <h2>:</h2>
+                                                <div className="d-flex flex-row justify-content-center align-items-center gap-3 mx-4">
+                                                    <h2 className="mb-1">{series.playerOneWins}</h2>
+                                                    <h4>:</h4>
+                                                    <h2 className="mb-1">{series.playerTwoWins}</h2>
                                                 </div>
                                                 <div className="d-flex flex-column justify-content-center align-items-center text-center">
                                                     <h5 className="text-white mb-4 mt-3">{series.playerTwoNickName}</h5>

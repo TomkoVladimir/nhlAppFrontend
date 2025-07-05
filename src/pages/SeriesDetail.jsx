@@ -59,7 +59,6 @@ export const SeriesDetail = () => {
                                         <strong>Created:</strong>{' '}
                                         {new Date(series.createdAt).toLocaleDateString('en-GB')}
                                     </div>
-
                                     <div className="d-flex gap-4 align-items-center mb-4">
                                         <div className="text-center">
                                             <h5>{series.playerOneNickName}</h5>
@@ -74,7 +73,12 @@ export const SeriesDetail = () => {
                                         </div>
                                     </div>
                                     {series.winner && <h2 className="text-white pb-3">🏆 {series.winner} 🏆</h2>}
-                                    <h4 className="pb-3">Matches</h4>
+                                    <div className="bg-light mb-3 d-flex flex-row justify-content-center align-items-center rounded-2 gap-3 px-3 p-1">
+                                        <h4 className="mb-0 text-dark fw-bold">{series.playerOneWins}</h4>
+                                        <h5 className="mb-0 text-dark">:</h5>
+                                        <h4 className="mb-0 text-dark fw-bold">{series.playerTwoWins}</h4>
+                                    </div>
+                                    <h3 className="pb-3">Matches</h3>
                                     {matches.length > 0 ? (
                                         <div className=" rounded-4 overflow-hidden border border-light">
                                             <div style={{
