@@ -13,7 +13,7 @@ const Series = () => {
     const [reload, setReload] = useState(false);
     const navigate = useNavigate();
     const [offset, setOffset] = useState(0);
-    const limit = 5;
+    const limit = 8;
 
     useEffect(() => {
         fetchSeries(0); // on mount, load first batch
@@ -42,9 +42,9 @@ const Series = () => {
     return (
         <Sidebar>
             <Navbar>
-                <div className="series-bg p-4 text-white">
+                <div className="series-bg text-white">
                     <div className="d-flex flex-column align-items-center justify-content-center h-100">
-                        <h2 className="m-5 text-center">Series</h2>
+                        <h2 className="m-5 pt-4 text-center">Series</h2>
                         <button className="btn btn-primary mb-4 justify-content-center rounded-5" onClick={() => setShowPopup(true)}>
                             + Add Series
                         </button>
@@ -54,11 +54,10 @@ const Series = () => {
                                 Loading series... ⏳
                             </h3>
                         ) : (
-                            <div className="d-flex flex-column align-items-center"
+                            <div className="d-flex flex-column align-items-center gap-4 pt-4 pb-5"
                                  style={{
                                      height: '100vh',
                                      overflowY: 'auto',
-                                     padding: '20px',
                                      width: '100%',
                                  }}>
                                 {seriesList.map(series => (
@@ -72,7 +71,7 @@ const Series = () => {
                                     >
                                         <div className="d-flex flex-column align-items-center">
                                             <h6 className="text-white">{new Intl.DateTimeFormat('en-GB').format(new Date(series.createdAt))}</h6>
-                                            <div className="d-flex flex-row justify-content-center gap-4">
+                                            <div className="d-flex flex-row justify-content-center gap-3">
                                                 <div className="d-flex flex-column justify-content-center align-items-center text-center">
                                                     <h5 className="text-white mb-4 mt-3">{series.playerOneNickName}</h5>
                                                     <p className="text-white text-center">{series.teamOneName.name}</p>
