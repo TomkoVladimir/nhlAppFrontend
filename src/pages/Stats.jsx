@@ -42,7 +42,7 @@ const Stats = () => {
             <Navbar>
                 <div className="stats-bg" >
                     <div className="d-flex flex-column align-items-center justify-content-center h-100">
-                        <h2 className="text-dark mb-4 text-center p-3">Statistics of Players</h2>
+                        <h2 className="text-dark mb-4 text-center px-4 py-2 rounded-5 bg-light">Statistics of Players</h2>
                         {stats.length > 0 ? (
                             <div className=" rounded-4 overflow-hidden border border-light">
                                 <div style={{
